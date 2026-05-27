@@ -1,0 +1,1287 @@
+/* Landing overrides loaded after app.css. Keep this file focused and late in the cascade. */
+
+.public-shell,
+.public-shell * {
+    box-sizing: border-box;
+}
+
+.public-shell .responsive-landing {
+    --green: #b8c95a;
+    --green-soft: #7f9138;
+    --gold: #c79a4b;
+    --landing-olive: #b8c95a;
+    --landing-olive-soft: #7f9138;
+    --landing-gold: #c79a4b;
+    --landing-line: rgba(184, 201, 90, 0.38);
+    --landing-line-strong: rgba(199, 154, 75, 0.58);
+    --landing-glow: rgba(184, 201, 90, 0.32);
+    --landing-glow-soft: rgba(184, 201, 90, 0.14);
+}
+
+.public-shell .responsive-landing .responsive-public-menu button.is-active::after,
+.public-shell .responsive-landing .public-menu button.is-active::after {
+    background: linear-gradient(90deg, var(--landing-olive), var(--landing-gold)) !important;
+    box-shadow: 0 0 16px var(--landing-glow) !important;
+}
+
+.public-shell .responsive-landing .solid-action,
+.public-shell .responsive-landing .solid-action.large {
+    background:
+        linear-gradient(180deg, #cfe879 0%, #a9bf45 48%, #718626 100%) !important;
+    color: #071006 !important;
+    border-color: rgba(207, 232, 121, 0.72) !important;
+    box-shadow:
+        0 0 24px rgba(184, 201, 90, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+.public-shell .responsive-landing .ghost-action,
+.public-shell .responsive-landing .ghost-action.large {
+    border-color: rgba(184, 201, 90, 0.72) !important;
+    color: #f3f6df !important;
+    background: rgba(8, 16, 16, 0.52) !important;
+    box-shadow: inset 0 0 0 1px rgba(199, 154, 75, 0.08) !important;
+}
+
+.public-shell .responsive-header-actions,
+.public-shell > .public-header .public-actions {
+    gap: 18px !important;
+}
+
+.public-shell .responsive-header-actions .ghost-action,
+.public-shell .responsive-header-actions .solid-action,
+.public-shell > .public-header .public-actions .ghost-action,
+.public-shell > .public-header .public-actions .solid-action {
+    width: 154px !important;
+    min-width: 154px !important;
+    height: 54px !important;
+    min-height: 54px !important;
+    padding: 0 22px !important;
+    gap: 12px !important;
+    border-radius: 8px !important;
+    font-size: 1rem !important;
+    font-weight: 950 !important;
+    letter-spacing: 0 !important;
+}
+
+.public-shell .responsive-header-actions .ghost-action,
+.public-shell > .public-header .public-actions .ghost-action {
+    border: 1px solid rgba(184, 201, 90, 0.82) !important;
+    background: linear-gradient(180deg, rgba(13, 18, 20, 0.96), rgba(6, 12, 14, 0.98)) !important;
+    color: #f7f8ee !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+        0 0 16px rgba(184, 201, 90, 0.08) !important;
+}
+
+.public-shell .responsive-header-actions .solid-action,
+.public-shell > .public-header .public-actions .solid-action {
+    border: 1px solid rgba(216, 239, 127, 0.82) !important;
+    background:
+        linear-gradient(180deg, #d9f582 0%, #c7e45d 48%, #9fbd3f 100%) !important;
+    color: #071006 !important;
+    box-shadow:
+        0 0 24px rgba(184, 201, 90, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -10px 18px rgba(91, 110, 31, 0.12) !important;
+}
+
+.public-shell .responsive-header-actions .action-icon,
+.public-shell > .public-header .public-actions .action-icon {
+    width: 24px !important;
+    height: 24px !important;
+    flex: 0 0 24px !important;
+}
+
+.public-shell .responsive-header-actions .solid-action .action-icon,
+.public-shell > .public-header .public-actions .solid-action .action-icon {
+    color: #071006 !important;
+}
+
+.public-shell .responsive-landing .responsive-hero h1 span:last-child {
+    color: #b8c95a !important;
+    text-shadow:
+        0 0 18px rgba(184, 201, 90, 0.36),
+        0 0 34px rgba(199, 154, 75, 0.16) !important;
+}
+
+.public-shell .responsive-landing .responsive-hero strong,
+.public-shell .responsive-landing .responsive-card-list button,
+.public-shell .responsive-landing .public-rank-line span,
+.public-shell .responsive-landing .responsive-country-ribbon p strong,
+.public-shell .responsive-landing .responsive-country-ribbon button {
+    color: var(--landing-olive) !important;
+}
+
+.public-shell .responsive-landing .responsive-country-ribbon .brand-credit a {
+    color: #b8c95a !important;
+    text-shadow: 0 0 12px rgba(184, 201, 90, 0.18) !important;
+}
+
+.public-shell .responsive-landing .responsive-country-ribbon .brand-credit a:hover {
+    color: #c79a4b !important;
+}
+
+@media (min-width: 981px) {
+    .public-shell .responsive-landing {
+        grid-template-rows: 102px minmax(0, 1fr) clamp(246px, 27.5vh, 270px) 64px !important;
+    }
+
+    .public-shell .responsive-landing .responsive-hero {
+        background:
+            linear-gradient(90deg, rgba(2, 6, 9, 0.2) 0%, rgba(5, 12, 11, 0.18) 34%, rgba(54, 48, 20, 0.06) 62%),
+            linear-gradient(180deg, rgba(2, 6, 9, 0) 0%, rgba(26, 32, 15, 0.08) 68%, rgba(2, 6, 9, 0.76) 100%),
+            url("assets/landing/landing-hero-global.png") center center / cover no-repeat,
+            #020609 !important;
+    }
+
+    .public-shell .responsive-landing .responsive-card-list {
+        grid-template-columns: minmax(0, 0.98fr) minmax(0, 1fr) minmax(0, 1.12fr) !important;
+        gap: clamp(16px, 1.35vw, 22px) !important;
+        margin-top: 0 !important;
+    }
+
+    .public-shell .responsive-landing .responsive-card-list article {
+        height: 100% !important;
+        min-height: 0 !important;
+        border-color: var(--landing-line) !important;
+        border-radius: 8px !important;
+        background:
+            linear-gradient(135deg, rgba(12, 24, 22, 0.98), rgba(5, 11, 13, 0.99)),
+            #061016 !important;
+        box-shadow:
+            inset 0 0 0 1px rgba(199, 154, 75, 0.08),
+            0 16px 34px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .public-shell .responsive-landing .responsive-card-list article > * {
+        position: relative !important;
+        z-index: 2 !important;
+    }
+
+    .public-shell .responsive-landing .responsive-card-list h2 {
+        margin: 0 0 12px !important;
+        color: #fff !important;
+        font-size: clamp(1.2rem, 1.3vw, 1.4rem) !important;
+        line-height: 1.12 !important;
+    }
+
+    .public-shell .responsive-landing .responsive-card-list p,
+    .public-shell .responsive-landing .responsive-card-list .public-rank-line {
+        color: #f6fbf7 !important;
+        font-size: clamp(0.9rem, 0.96vw, 1rem) !important;
+        line-height: 1.44 !important;
+    }
+
+    .public-shell .responsive-landing .responsive-card-list button {
+        min-height: 30px !important;
+        margin-top: 10px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        color: var(--green) !important;
+        font-weight: 950 !important;
+        justify-content: flex-start !important;
+        box-shadow: none !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(1) {
+        padding: clamp(24px, 2vw, 32px) 28px 24px clamp(210px, 14.8vw, 246px) !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(1)::before {
+        left: clamp(36px, 3.3vw, 54px) !important;
+        top: 50% !important;
+        width: clamp(132px, 10vw, 158px) !important;
+        height: clamp(132px, 10vw, 158px) !important;
+        border-color: rgba(184, 201, 90, 0.72) !important;
+        background:
+            radial-gradient(circle, rgba(184, 201, 90, 0.11), rgba(199, 154, 75, 0.05) 48%, transparent 66%) !important;
+        box-shadow: 0 0 30px rgba(184, 201, 90, 0.18) !important;
+        transform: translateY(-50%) !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(1)::after {
+        left: clamp(86px, 7vw, 112px) !important;
+        top: 50% !important;
+        width: clamp(38px, 3vw, 46px) !important;
+        height: clamp(60px, 4.8vw, 72px) !important;
+        background:
+            linear-gradient(90deg, transparent 0 20%, #6d7f2d 21% 36%, #b8c95a 40% 57%, #f0e7a6 58% 65%, #788a2f 68% 82%, transparent 83%),
+            linear-gradient(180deg, transparent 0 56%, #9eb44d 57% 72%, transparent 73%),
+            linear-gradient(90deg, transparent 0 7%, rgba(129, 142, 54, 0.86) 8% 92%, transparent 93%) !important;
+        box-shadow: 0 0 16px rgba(184, 201, 90, 0.35) !important;
+        transform: translateY(-50%) !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(1) p {
+        max-width: 310px !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(1) button::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(2) {
+        padding: 24px clamp(178px, 12.4vw, 204px) 20px 26px !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(2)::after {
+        right: clamp(12px, 1.3vw, 22px) !important;
+        top: 50% !important;
+        bottom: auto !important;
+        width: clamp(150px, 11.4vw, 186px) !important;
+        height: clamp(150px, 11.4vw, 186px) !important;
+        transform: translateY(-50%) !important;
+    }
+
+    .public-shell .responsive-landing .responsive-card-list article:nth-child(2) .public-rank-line {
+        grid-template-columns: 22px minmax(88px, 1fr) auto !important;
+        gap: 10px !important;
+        max-width: 300px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(3) {
+        display: grid !important;
+        grid-template-columns: minmax(252px, 1fr) minmax(218px, 0.95fr) !important;
+        grid-template-rows: auto auto minmax(34px, 1fr) !important;
+        column-gap: clamp(16px, 1.4vw, 24px) !important;
+        align-items: start !important;
+        padding: 26px 20px 20px 28px !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(3)::before {
+        content: "" !important;
+        position: relative !important;
+        z-index: 0 !important;
+        grid-column: 2 !important;
+        grid-row: 1 / 4 !important;
+        align-self: stretch !important;
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 150px !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background:
+            linear-gradient(90deg, rgba(6, 16, 20, 0.92) 0%, rgba(31, 36, 19, 0.48) 28%, rgba(6, 16, 20, 0) 58%),
+            url("assets/landing/landing-friends-scene.png") center / cover no-repeat !important;
+        box-shadow: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(3)::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(3) h2,
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(3) p,
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(3) button {
+        grid-column: 1 !important;
+        max-width: 100% !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(3) p {
+        margin: 0 !important;
+        max-width: 258px !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(3) button {
+        position: relative !important;
+        left: auto !important;
+        bottom: auto !important;
+        align-self: end !important;
+        justify-self: start !important;
+        width: auto !important;
+        margin-top: 14px !important;
+    }
+
+    .public-shell .responsive-landing .responsive-card-list article:nth-child(2) button::after,
+    .public-shell .responsive-landing .responsive-card-list article:nth-child(3) button::after {
+        content: "" !important;
+        display: inline-block !important;
+        width: 15px !important;
+        height: 10px !important;
+        margin-left: 12px !important;
+        background: currentColor !important;
+        clip-path: polygon(0 42%, 70% 42%, 70% 0, 100% 50%, 70% 100%, 70% 58%, 0 58%) !important;
+    }
+}
+
+.public-shell .responsive-landing .responsive-country-ribbon {
+    border-color: var(--landing-line) !important;
+    background: linear-gradient(90deg, rgba(7, 15, 16, 0.96), rgba(10, 18, 16, 0.94)) !important;
+    box-shadow: inset 0 0 0 1px rgba(199, 154, 75, 0.07) !important;
+}
+
+.public-shell .responsive-landing .responsive-country-ribbon button {
+    border-color: rgba(184, 201, 90, 0.72) !important;
+    background: rgba(13, 20, 15, 0.74) !important;
+}
+
+@media (min-width: 981px) and (max-width: 1320px) {
+    .public-shell .responsive-landing {
+        grid-template-rows: 82px minmax(0, 1fr) 218px 54px !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(3) {
+        grid-template-columns: minmax(210px, 1fr) minmax(170px, 0.9fr) !important;
+        padding: 18px 16px 16px 20px !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(3) p {
+        max-width: 218px !important;
+    }
+}
+
+@media (min-width: 981px) and (max-height: 820px) {
+    .public-shell .responsive-landing {
+        grid-template-rows: 82px minmax(0, 1fr) 204px 54px !important;
+    }
+
+    .public-shell .responsive-landing .responsive-card-list h2 {
+        margin-bottom: 7px !important;
+        font-size: 1.2rem !important;
+    }
+
+    .public-shell .responsive-landing .responsive-card-list p,
+    .public-shell .responsive-landing .responsive-card-list .public-rank-line {
+        font-size: 0.88rem !important;
+        line-height: 1.32 !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(1) {
+        padding-left: 188px !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(2) {
+        padding-right: 176px !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(3) {
+        grid-template-columns: minmax(196px, 0.95fr) minmax(210px, 1.05fr) !important;
+        padding-top: 18px !important;
+        padding-bottom: 16px !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(3) p {
+        max-width: 238px !important;
+    }
+}
+
+@media (max-width: 980px) {
+    .public-shell > .public-header {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: auto !important;
+        min-height: 0 !important;
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+        padding: 18px !important;
+        overflow: hidden !important;
+    }
+
+    .public-shell > .public-header .public-logo {
+        width: 205px !important;
+        height: 56px !important;
+        flex-basis: auto !important;
+        justify-self: start !important;
+    }
+
+    .public-shell > .public-header .public-menu {
+        width: 100% !important;
+        max-width: calc(100vw - 36px) !important;
+        min-width: 0 !important;
+        justify-self: stretch !important;
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        justify-content: stretch !important;
+        gap: 4px !important;
+        overflow: visible !important;
+    }
+
+    .public-shell > .public-header .public-menu button {
+        min-width: 0 !important;
+        padding: 0 !important;
+        justify-self: center !important;
+        font-size: 0.78rem !important;
+        white-space: nowrap !important;
+    }
+
+    .public-shell > .public-header .public-actions {
+        display: none !important;
+    }
+
+    .public-shell .responsive-landing.country-pt .responsive-card-list article:nth-child(3) button {
+        position: relative !important;
+        left: auto !important;
+        bottom: auto !important;
+        margin-top: 10px !important;
+    }
+}
+
+/* How it works page: mockup-style composition with transparent extracted-style assets. */
+.public-shell > .public-header {
+    border-bottom-color: rgba(184, 201, 90, 0.2) !important;
+    background: rgba(4, 9, 11, 0.96) !important;
+}
+
+.public-shell > .public-header .public-menu button.is-active {
+    color: #b8c95a !important;
+}
+
+.public-shell > .public-header .public-menu button.is-active::after {
+    background: linear-gradient(90deg, #b8c95a, #c79a4b) !important;
+    box-shadow: 0 0 16px rgba(184, 201, 90, 0.26) !important;
+}
+
+.public-shell > .public-header .solid-action {
+    background: linear-gradient(180deg, #cfe879 0%, #a9bf45 48%, #718626 100%) !important;
+    color: #071006 !important;
+    border-color: rgba(207, 232, 121, 0.72) !important;
+    box-shadow: 0 0 22px rgba(184, 201, 90, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+}
+
+.public-shell > .public-header .ghost-action {
+    border-color: rgba(184, 201, 90, 0.52) !important;
+    background: rgba(8, 16, 16, 0.52) !important;
+}
+
+.public-shell .how-page {
+    --green: #b8c95a;
+    --green-soft: #7f9138;
+    --gold: #c79a4b;
+    width: 100% !important;
+    max-width: none !important;
+    height: calc(100svh - 102px) !important;
+    min-height: 0 !important;
+    display: grid !important;
+    grid-template-rows: 168px 84px minmax(250px, 1fr) 106px !important;
+    gap: 10px !important;
+    align-content: stretch !important;
+    padding: 38px clamp(46px, 4vw, 78px) 18px !important;
+    overflow: hidden !important;
+    background:
+        linear-gradient(90deg, rgba(4, 9, 11, 0.98) 0%, rgba(6, 14, 16, 0.92) 34%, rgba(5, 12, 13, 0.5) 70%, rgba(4, 9, 11, 0.86) 100%),
+        linear-gradient(180deg, rgba(4, 9, 11, 0.16), rgba(4, 9, 11, 0.7) 72%, #04090b 100%),
+        url("assets/landing/landing-hero-global.png") center top / cover no-repeat,
+        #04090b !important;
+}
+
+.public-shell .how-page::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    background:
+        radial-gradient(circle at 76% 18%, rgba(184, 201, 90, 0.28), transparent 18%),
+        radial-gradient(circle at 72% 40%, rgba(199, 154, 75, 0.12), transparent 24%),
+        linear-gradient(180deg, transparent 0%, rgba(3, 8, 10, 0.38) 56%, rgba(3, 8, 10, 0.86) 100%) !important;
+    pointer-events: none !important;
+}
+
+.public-shell .how-page::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 18px !important;
+    right: clamp(42px, 7vw, 128px) !important;
+    z-index: 1 !important;
+    width: min(670px, 48vw) !important;
+    height: min(390px, 42vh) !important;
+    background: url("assets/how/how-hero-orbit.svg") center / contain no-repeat !important;
+    opacity: 0.92 !important;
+    pointer-events: none !important;
+}
+
+.public-shell .how-page > * {
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+.public-shell .how-page .mockup-copy {
+    max-width: min(760px, 50vw) !important;
+}
+
+.public-shell .how-page .mockup-copy h1 {
+    margin: 0 0 18px !important;
+    color: #b8c95a !important;
+    font-size: clamp(3.75rem, 5.2vw, 5.25rem) !important;
+    line-height: 0.94 !important;
+    text-transform: uppercase !important;
+    text-shadow: 0 0 26px rgba(184, 201, 90, 0.28) !important;
+}
+
+.public-shell .how-page .mockup-copy h1 span {
+    color: #fff !important;
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.18) !important;
+}
+
+.public-shell .how-page .mockup-copy h1 strong {
+    color: #b8c95a !important;
+    font-weight: 950 !important;
+}
+
+.public-shell .how-page .mockup-copy p {
+    margin: 0 0 10px !important;
+    color: rgba(255, 255, 255, 0.84) !important;
+    font-size: clamp(1.05rem, 1.32vw, 1.28rem) !important;
+    line-height: 1.25 !important;
+}
+
+.public-shell .how-page .how-timeline {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: clamp(28px, 4vw, 70px) !important;
+    align-items: center !important;
+    margin: 0 clamp(70px, 6vw, 120px) !important;
+}
+
+.public-shell .how-page .how-timeline::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 7% !important;
+    right: 7% !important;
+    top: 50% !important;
+    height: 2px !important;
+    background: repeating-linear-gradient(90deg, rgba(184, 201, 90, 0.7) 0 7px, transparent 7px 15px) !important;
+    transform: translateY(-50%) !important;
+    opacity: 0.8 !important;
+}
+
+.public-shell .how-page .how-timeline span {
+    position: relative !important;
+    z-index: 1 !important;
+    justify-self: center !important;
+    width: clamp(68px, 5.2vw, 84px) !important;
+    height: clamp(68px, 5.2vw, 84px) !important;
+    display: grid !important;
+    place-items: center !important;
+    border: 2px solid rgba(184, 201, 90, 0.86) !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle, rgba(184, 201, 90, 0.17), rgba(5, 12, 13, 0.94) 62%) !important;
+    color: #b8c95a !important;
+    font-size: clamp(2.25rem, 3vw, 3rem) !important;
+    font-weight: 950 !important;
+    box-shadow: 0 0 26px rgba(184, 201, 90, 0.22), inset 0 0 18px rgba(184, 201, 90, 0.08) !important;
+}
+
+.public-shell .how-page .how-card-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: clamp(18px, 2vw, 36px) !important;
+    margin: 0 !important;
+}
+
+.public-shell .how-page .how-card-grid article {
+    min-height: 0 !important;
+    display: grid !important;
+    grid-template-rows: auto auto minmax(104px, 1fr) !important;
+    align-items: start !important;
+    justify-items: center !important;
+    padding: 22px 20px 16px !important;
+    border: 1px solid rgba(184, 201, 90, 0.36) !important;
+    border-radius: 8px !important;
+    background:
+        linear-gradient(180deg, rgba(13, 27, 30, 0.9), rgba(5, 12, 14, 0.94)),
+        #061016 !important;
+    box-shadow: inset 0 0 0 1px rgba(199, 154, 75, 0.06), 0 18px 38px rgba(0, 0, 0, 0.22) !important;
+    text-align: center !important;
+}
+
+.public-shell .how-page .how-card-grid h2 {
+    margin: 0 0 14px !important;
+    color: #fff !important;
+    font-size: clamp(1.05rem, 1.28vw, 1.36rem) !important;
+    line-height: 1.16 !important;
+    font-weight: 950 !important;
+}
+
+.public-shell .how-page .how-card-grid p {
+    max-width: 220px !important;
+    margin: 0 !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: clamp(0.9rem, 1vw, 1.05rem) !important;
+    line-height: 1.42 !important;
+}
+
+.public-shell .how-page .how-card-grid .how-step-art {
+    align-self: end !important;
+    width: min(190px, 92%) !important;
+    height: clamp(108px, 13.8vh, 136px) !important;
+    object-fit: contain !important;
+    filter: drop-shadow(0 0 16px rgba(184, 201, 90, 0.28)) !important;
+}
+
+.public-shell .how-page .clean-game-banner {
+    min-height: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(110px, 190px) 1fr !important;
+    align-items: center !important;
+    gap: clamp(22px, 4vw, 72px) !important;
+    width: min(1450px, 88vw) !important;
+    margin: 4px auto 0 !important;
+    padding: 10px clamp(34px, 4vw, 70px) !important;
+    border: 1px solid rgba(184, 201, 90, 0.34) !important;
+    border-radius: 8px !important;
+    background: rgba(6, 16, 18, 0.78) !important;
+    box-shadow: inset 0 0 0 1px rgba(199, 154, 75, 0.05) !important;
+    text-align: center !important;
+}
+
+.public-shell .how-page .clean-game-banner > div {
+    display: grid !important;
+    gap: 3px !important;
+    align-content: center !important;
+}
+
+.public-shell .how-page .clean-game-icon {
+    justify-self: end !important;
+    width: clamp(72px, 5.4vw, 92px) !important;
+    height: clamp(72px, 5.4vw, 92px) !important;
+    object-fit: contain !important;
+    filter: drop-shadow(0 0 18px rgba(184, 201, 90, 0.28)) !important;
+}
+
+.public-shell .how-page .clean-game-banner h2 {
+    margin: 0 !important;
+    color: #b8c95a !important;
+    font-size: clamp(1.22rem, 1.48vw, 1.48rem) !important;
+    line-height: 1.08 !important;
+}
+
+.public-shell .how-page .clean-game-banner p {
+    margin: 0 !important;
+    color: rgba(255, 255, 255, 0.86) !important;
+    font-size: clamp(0.96rem, 1.06vw, 1.06rem) !important;
+    line-height: 1.2 !important;
+}
+
+.public-shell .how-page .clean-game-banner strong {
+    display: block !important;
+    color: #b8c95a !important;
+    font-size: clamp(0.96rem, 1.08vw, 1.08rem) !important;
+    line-height: 1.08 !important;
+}
+
+@media (min-width: 981px) and (max-height: 840px) {
+    .public-shell .how-page {
+        grid-template-rows: 150px 78px minmax(226px, 1fr) 96px !important;
+        gap: 10px !important;
+        padding-top: 30px !important;
+        padding-bottom: 18px !important;
+    }
+
+    .public-shell .how-page .mockup-copy h1 {
+        font-size: clamp(3.7rem, 5vw, 4.85rem) !important;
+        margin-bottom: 12px !important;
+    }
+
+    .public-shell .how-page .mockup-copy p {
+        font-size: 1.08rem !important;
+        margin-bottom: 6px !important;
+    }
+
+    .public-shell .how-page .how-card-grid article {
+        padding: 18px 16px 14px !important;
+    }
+
+    .public-shell .how-page .how-card-grid h2 {
+        margin-bottom: 8px !important;
+        font-size: 1rem !important;
+    }
+
+    .public-shell .how-page .how-card-grid p {
+        font-size: 0.82rem !important;
+        line-height: 1.34 !important;
+    }
+
+    .public-shell .how-page .how-card-grid .how-step-art {
+        height: 96px !important;
+    }
+}
+
+@media (max-width: 980px) {
+    .public-shell .how-page {
+        height: auto !important;
+        min-height: auto !important;
+        display: grid !important;
+        grid-template-rows: none !important;
+        gap: 24px !important;
+        padding: 30px 18px !important;
+        overflow: visible !important;
+        background:
+            linear-gradient(180deg, rgba(4, 9, 11, 0.72), #04090b 460px),
+            url("assets/landing/landing-hero-global.png") center top / auto 360px no-repeat,
+            #04090b !important;
+    }
+
+    .public-shell .how-page::after {
+        opacity: 0.44 !important;
+        top: 80px !important;
+        right: -120px !important;
+        width: 520px !important;
+        height: 300px !important;
+    }
+
+    .public-shell .how-page .mockup-copy {
+        max-width: 100% !important;
+    }
+
+    .public-shell .how-page .mockup-copy h1 {
+        font-size: clamp(3rem, 14vw, 4.2rem) !important;
+    }
+
+    .public-shell .how-page .how-timeline {
+        display: none !important;
+    }
+
+    .public-shell .how-page .how-card-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+
+    .public-shell .how-page .how-card-grid article {
+        min-height: 260px !important;
+    }
+
+    .public-shell .how-page .clean-game-banner {
+        width: 100% !important;
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+        padding: 20px !important;
+    }
+
+    .public-shell .how-page .clean-game-icon {
+        justify-self: center !important;
+    }
+}
+
+/* Public page uniformity pass: keep secondary pages aligned with the landing page frame. */
+@media (min-width: 981px) {
+    .public-shell > .public-header {
+        width: min(1484px, calc(100vw - 136px)) !important;
+        height: 102px !important;
+        grid-template-columns: minmax(250px, 1fr) auto minmax(330px, 1fr) !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        background: rgba(4, 9, 11, 0.96) !important;
+    }
+
+    .public-shell .how-page,
+    .public-shell .rankings-page,
+    .public-shell .about-page {
+        width: min(1484px, calc(100vw - 136px)) !important;
+        max-width: 1484px !important;
+        margin: 0 auto !important;
+    }
+
+    .public-shell .how-page {
+        padding-right: 0 !important;
+        padding-left: 0 !important;
+    }
+
+    .public-shell .rankings-page,
+    .public-shell .about-page {
+        --green: #b8c95a;
+        --green-soft: #7f9138;
+        --gold: #c79a4b;
+        height: calc(100svh - 102px) !important;
+        min-height: 0 !important;
+        gap: 20px !important;
+        align-content: stretch !important;
+        padding: 42px 0 18px !important;
+        overflow: hidden !important;
+        background:
+            linear-gradient(90deg, rgba(4, 9, 11, 0.98) 0%, rgba(5, 13, 14, 0.88) 34%, rgba(5, 15, 13, 0.48) 68%, rgba(4, 9, 11, 0.9) 100%),
+            linear-gradient(180deg, rgba(4, 9, 11, 0.16), rgba(4, 9, 11, 0.68) 68%, #04090b 100%),
+            url("assets/landing/landing-hero-global.png") center top / cover no-repeat,
+            #04090b !important;
+    }
+
+    .public-shell .rankings-page::before,
+    .public-shell .about-page::before {
+        inset: 0 !important;
+        height: auto !important;
+        background:
+            radial-gradient(circle at 76% 20%, rgba(184, 201, 90, 0.22), transparent 20%),
+            radial-gradient(circle at 64% 47%, rgba(199, 154, 75, 0.1), transparent 30%),
+            linear-gradient(180deg, transparent 0%, rgba(3, 8, 10, 0.38) 60%, rgba(3, 8, 10, 0.84) 100%) !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .public-shell .rankings-page .mockup-copy,
+    .public-shell .about-page .mockup-copy {
+        max-width: 760px !important;
+    }
+
+    .public-shell .rankings-page .mockup-copy h1,
+    .public-shell .about-page .mockup-copy h1 {
+        margin: 0 0 12px !important;
+        color: #fff !important;
+        line-height: 0.98 !important;
+        text-shadow: 0 0 18px rgba(255, 255, 255, 0.14) !important;
+    }
+
+    .public-shell .rankings-page .mockup-copy h1 {
+        max-width: 650px !important;
+        font-size: clamp(3.35rem, 4.1vw, 4.45rem) !important;
+    }
+
+    .public-shell .about-page .mockup-copy h1 {
+        max-width: 780px !important;
+        font-size: clamp(2.75rem, 3.55vw, 3.75rem) !important;
+    }
+
+    .public-shell .rankings-page .mockup-copy h1 span,
+    .public-shell .about-page .mockup-copy h1 span,
+    .public-shell .rankings-page .mockup-copy strong,
+    .public-shell .about-page .mockup-copy strong,
+    .public-shell .ranking-objective strong,
+    .public-shell .ranking-objective b,
+    .public-shell .about-bottom h2,
+    .public-shell .about-bottom strong {
+        color: #b8c95a !important;
+        text-shadow:
+            0 0 18px rgba(184, 201, 90, 0.24),
+            0 0 30px rgba(199, 154, 75, 0.12) !important;
+    }
+
+    .public-shell .rankings-page .mockup-copy p,
+    .public-shell .about-page .mockup-copy p {
+        color: rgba(255, 255, 255, 0.84) !important;
+        font-size: 1.12rem !important;
+        line-height: 1.38 !important;
+    }
+
+    .public-shell .ranking-badges {
+        margin: 0 !important;
+        gap: 38px !important;
+        color: rgba(255, 255, 255, 0.86) !important;
+        font-size: 0.96rem !important;
+    }
+
+    .public-shell .ranking-badges span::before,
+    .public-shell .about-card-grid li::before {
+        color: #b8c95a !important;
+    }
+
+    .public-shell .public-ranking-columns,
+    .public-shell .about-card-grid {
+        gap: 20px !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+    }
+
+    .public-shell .public-ranking-columns article,
+    .public-shell .about-card-grid article,
+    .public-shell .ranking-objective,
+    .public-shell .bragging-box,
+    .public-shell .about-bottom {
+        border: 1px solid rgba(184, 201, 90, 0.34) !important;
+        border-radius: 8px !important;
+        background:
+            linear-gradient(180deg, rgba(13, 27, 30, 0.88), rgba(5, 12, 14, 0.92)),
+            #061016 !important;
+        box-shadow: inset 0 0 0 1px rgba(199, 154, 75, 0.06), 0 18px 38px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .public-shell .public-ranking-columns article {
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 18px !important;
+    }
+
+    .public-shell .public-ranking-columns h2,
+    .public-shell .about-card-grid h2 {
+        color: #fff !important;
+        font-size: 1.18rem !important;
+        line-height: 1.16 !important;
+    }
+
+    .public-shell .public-ranking-columns p,
+    .public-shell .about-card-grid p,
+    .public-shell .about-card-grid li {
+        color: rgba(255, 255, 255, 0.82) !important;
+        font-size: 0.94rem !important;
+        line-height: 1.36 !important;
+    }
+
+    .public-shell .public-ranking-columns header button,
+    .public-shell .public-ranking-columns > article > button {
+        min-height: 34px !important;
+        border-color: rgba(184, 201, 90, 0.34) !important;
+        border-radius: 8px !important;
+        background: rgba(7, 14, 16, 0.72) !important;
+        color: rgba(255, 255, 255, 0.92) !important;
+    }
+
+    .public-shell .public-ranking-columns > article > button {
+        margin-top: auto !important;
+    }
+
+    .public-shell .public-ranking-columns .public-rank-line {
+        min-height: 31px !important;
+        border-bottom-color: rgba(184, 201, 90, 0.12) !important;
+    }
+
+    .public-shell .public-ranking-columns .public-rank-line:first-of-type {
+        background: linear-gradient(90deg, #cfe879 0%, #a9bf45 58%, #7f9138 100%) !important;
+        color: #061006 !important;
+    }
+
+    .public-shell .duel-preview {
+        min-height: 104px !important;
+        border-color: rgba(184, 201, 90, 0.28) !important;
+        border-radius: 8px !important;
+        background: rgba(4, 12, 14, 0.58) !important;
+    }
+
+    .public-shell .duel-preview span {
+        color: #b8c95a !important;
+        text-shadow: 0 0 18px rgba(184, 201, 90, 0.28) !important;
+    }
+
+    .public-shell .ranking-objective {
+        min-height: 62px !important;
+        margin-top: 0 !important;
+        padding: 12px 20px !important;
+    }
+
+    .public-shell .ranking-objective p {
+        font-size: 1rem !important;
+        line-height: 1.35 !important;
+    }
+
+    .public-shell .bragging-box {
+        width: min(690px, 100%) !important;
+        margin-top: 0 !important;
+        padding: 12px 18px !important;
+    }
+
+    .public-shell .bragging-box p {
+        color: rgba(255, 255, 255, 0.86) !important;
+        font-size: 1rem !important;
+        line-height: 1.35 !important;
+    }
+
+    .public-shell .about-card-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+
+    .public-shell .about-card-grid article {
+        min-height: 0 !important;
+        padding: 18px !important;
+    }
+
+    .public-shell .about-card-grid article > b {
+        min-width: 50px !important;
+        color: #b8c95a !important;
+        font-size: 2.8rem !important;
+        filter: drop-shadow(0 0 14px rgba(184, 201, 90, 0.2)) !important;
+    }
+
+    .public-shell .about-card-grid ul {
+        margin-top: 10px !important;
+    }
+
+    .public-shell .about-card-grid li {
+        padding: 4px 0 !important;
+        border-bottom-color: rgba(184, 201, 90, 0.1) !important;
+    }
+
+    .public-shell .about-bottom {
+        width: min(760px, 100%) !important;
+        min-height: 74px !important;
+        grid-template-columns: 90px 1fr !important;
+        margin: 0 auto !important;
+        padding: 12px 22px !important;
+    }
+}
+
+@media (max-width: 980px) {
+    .public-shell,
+    .public-shell .responsive-landing,
+    .public-shell > .public-header,
+    .public-shell .mockup-public,
+    .public-shell .public-info-page {
+        width: 100vw !important;
+        max-width: 100vw !important;
+    }
+
+    .public-shell > .public-header {
+        min-height: 152px !important;
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        justify-items: center !important;
+        gap: 12px !important;
+        padding: 18px 18px 14px !important;
+        overflow: visible !important;
+        background: rgba(4, 9, 11, 0.96) !important;
+    }
+
+    .public-shell > .public-header .public-logo,
+    .public-shell .responsive-public-header .public-logo {
+        justify-self: center !important;
+        font-size: clamp(1.85rem, 8vw, 2.22rem) !important;
+    }
+
+    .public-shell > .public-header .public-actions {
+        display: none !important;
+    }
+
+    .public-shell > .public-header .public-menu,
+    .public-shell .responsive-landing .responsive-public-menu {
+        width: calc(100vw - 36px) !important;
+        max-width: calc(100vw - 36px) !important;
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 2px !important;
+        justify-content: stretch !important;
+        overflow: visible !important;
+    }
+
+    .public-shell > .public-header .public-menu button,
+    .public-shell .responsive-landing .responsive-public-menu button {
+        min-width: 0 !important;
+        min-height: 36px !important;
+        padding: 0 2px !important;
+        font-size: clamp(0.64rem, 2.55vw, 0.82rem) !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+    }
+
+    .public-shell .responsive-public-header {
+        justify-content: center !important;
+    }
+
+    .public-shell .responsive-landing .responsive-public-menu {
+        margin-top: 14px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .public-shell .rankings-page,
+    .public-shell .about-page {
+        background:
+            linear-gradient(180deg, rgba(4, 9, 11, 0.72), #04090b 440px),
+            url("assets/landing/landing-hero-global.png") center top / auto 360px no-repeat,
+            #04090b !important;
+    }
+
+    .public-shell .mockup-public {
+        max-width: 100vw !important;
+        padding: 28px 18px !important;
+        gap: 18px !important;
+        overflow-x: hidden !important;
+    }
+
+    .public-shell .mockup-copy,
+    .public-shell .about-page .mockup-copy,
+    .public-shell .rankings-page .mockup-copy {
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .public-shell .mockup-copy h1,
+    .public-shell .rankings-page .mockup-copy h1,
+    .public-shell .about-page .mockup-copy h1 {
+        max-width: 100% !important;
+        font-size: clamp(2.24rem, 10.4vw, 2.88rem) !important;
+        line-height: 1.05 !important;
+        overflow-wrap: break-word !important;
+    }
+
+    .public-shell .about-page .mockup-copy h1 {
+        font-size: clamp(2.06rem, 9.7vw, 2.68rem) !important;
+    }
+
+    .public-shell .mockup-copy h1 span,
+    .public-shell .rankings-page .mockup-copy h1 span,
+    .public-shell .about-page .mockup-copy h1 span {
+        display: block !important;
+    }
+
+    .public-shell .mockup-copy p,
+    .public-shell .rankings-page .mockup-copy p,
+    .public-shell .about-page .mockup-copy p {
+        max-width: 100% !important;
+        font-size: 1rem !important;
+        line-height: 1.42 !important;
+    }
+
+    .public-shell .bragging-box,
+    .public-shell .ranking-objective,
+    .public-shell .about-bottom,
+    .public-shell .public-ranking-columns article,
+    .public-shell .about-card-grid article {
+        border-radius: 8px !important;
+        border-color: rgba(184, 201, 90, 0.34) !important;
+    }
+
+    .public-shell .ranking-badges {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 8px !important;
+        margin: 0 !important;
+        font-size: 0.94rem !important;
+    }
+
+    .public-shell .public-ranking-columns,
+    .public-shell .about-card-grid {
+        width: 100% !important;
+        max-width: 100% !important;
+        grid-template-columns: 1fr !important;
+    }
+
+    .public-shell .public-ranking-columns article,
+    .public-shell .about-card-grid article,
+    .public-shell .bragging-box,
+    .public-shell .ranking-objective,
+    .public-shell .about-bottom {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-right: 16px !important;
+        padding-left: 16px !important;
+        overflow: hidden !important;
+    }
+
+    .public-shell .public-ranking-columns .public-rank-line {
+        grid-template-columns: 24px minmax(0, 1fr) auto !important;
+        gap: 8px !important;
+        padding-right: 8px !important;
+        padding-left: 8px !important;
+        font-size: 0.86rem !important;
+    }
+
+    .public-shell .public-ranking-columns .public-rank-line strong {
+        min-width: 0 !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+    }
+}
+
+/* Header/hero action button finish pass. */
+.public-shell .icon-login,
+.public-shell .icon-user-add {
+    display: inline-block !important;
+    background: currentColor !important;
+    background-image: none !important;
+    color: currentColor !important;
+    -webkit-mask-repeat: no-repeat !important;
+    mask-repeat: no-repeat !important;
+    -webkit-mask-position: center !important;
+    mask-position: center !important;
+    -webkit-mask-size: contain !important;
+    mask-size: contain !important;
+}
+
+.public-shell .icon-login::before,
+.public-shell .icon-login::after,
+.public-shell .icon-user-add::before,
+.public-shell .icon-user-add::after {
+    content: none !important;
+}
+
+.public-shell .icon-login {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2.35'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M15%203h4a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202h-4'/%3E%3Cpath%20d='m10%2017%205-5-5-5'/%3E%3Cpath%20d='M15%2012H3'/%3E%3C/svg%3E") !important;
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2.35'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M15%203h4a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202h-4'/%3E%3Cpath%20d='m10%2017%205-5-5-5'/%3E%3Cpath%20d='M15%2012H3'/%3E%3C/svg%3E") !important;
+}
+
+.public-shell .icon-user-add {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2.35'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2'/%3E%3Ccircle%20cx='9'%20cy='7'%20r='4'/%3E%3Cpath%20d='M19%208v6'/%3E%3Cpath%20d='M22%2011h-6'/%3E%3C/svg%3E") !important;
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2.35'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2'/%3E%3Ccircle%20cx='9'%20cy='7'%20r='4'/%3E%3Cpath%20d='M19%208v6'/%3E%3Cpath%20d='M22%2011h-6'/%3E%3C/svg%3E") !important;
+}
+
+.public-shell .responsive-header-actions .ghost-action,
+.public-shell .responsive-header-actions .solid-action,
+.public-shell > .public-header .public-actions .ghost-action,
+.public-shell > .public-header .public-actions .solid-action {
+    position: relative !important;
+    isolation: isolate !important;
+    width: 158px !important;
+    min-width: 158px !important;
+    height: 54px !important;
+    min-height: 54px !important;
+    padding: 0 24px !important;
+    gap: 13px !important;
+    border-radius: 8px !important;
+    line-height: 1 !important;
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease, background 160ms ease !important;
+}
+
+.public-shell .responsive-header-actions .ghost-action,
+.public-shell > .public-header .public-actions .ghost-action {
+    border-color: rgba(184, 201, 90, 0.84) !important;
+    background:
+        linear-gradient(180deg, rgba(14, 19, 21, 0.98) 0%, rgba(6, 11, 13, 0.98) 100%) !important;
+    color: #f6f8ee !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.035),
+        inset 0 10px 18px rgba(255, 255, 255, 0.018),
+        0 0 0 1px rgba(0, 0, 0, 0.18),
+        0 0 18px rgba(184, 201, 90, 0.12) !important;
+}
+
+.public-shell .responsive-header-actions .solid-action,
+.public-shell > .public-header .public-actions .solid-action {
+    border-color: rgba(226, 245, 139, 0.92) !important;
+    background:
+        linear-gradient(180deg, #e3fa8a 0%, #caeb5e 42%, #a5c743 100%) !important;
+    color: #071006 !important;
+    box-shadow:
+        0 0 24px rgba(184, 201, 90, 0.34),
+        0 10px 24px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -12px 18px rgba(83, 101, 28, 0.13) !important;
+}
+
+.public-shell .responsive-header-actions .ghost-action:hover,
+.public-shell .responsive-header-actions .solid-action:hover,
+.public-shell > .public-header .public-actions .ghost-action:hover,
+.public-shell > .public-header .public-actions .solid-action:hover {
+    transform: translateY(-1px) !important;
+}
+
+.public-shell .responsive-header-actions .ghost-action:hover,
+.public-shell > .public-header .public-actions .ghost-action:hover {
+    border-color: rgba(205, 225, 104, 0.98) !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.045),
+        0 0 22px rgba(184, 201, 90, 0.18) !important;
+}
+
+.public-shell .responsive-header-actions .solid-action:hover,
+.public-shell > .public-header .public-actions .solid-action:hover {
+    background:
+        linear-gradient(180deg, #ecff9c 0%, #d4f06d 44%, #accd49 100%) !important;
+    box-shadow:
+        0 0 30px rgba(184, 201, 90, 0.42),
+        0 12px 26px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.46) !important;
+}
+
+.public-shell .responsive-header-actions .action-icon,
+.public-shell > .public-header .public-actions .action-icon {
+    width: 23px !important;
+    height: 23px !important;
+    flex-basis: 23px !important;
+}
+
+.public-shell .responsive-header-actions .solid-action .action-icon,
+.public-shell > .public-header .public-actions .solid-action .action-icon {
+    color: #071006 !important;
+}
+
+.public-shell .responsive-header-actions .ghost-action .action-icon,
+.public-shell > .public-header .public-actions .ghost-action .action-icon {
+    color: #f7f8ef !important;
+}

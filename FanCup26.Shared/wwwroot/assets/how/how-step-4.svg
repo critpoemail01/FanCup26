@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" fill="none">
+  <defs>
+    <linearGradient id="g" x1="73" y1="24" x2="187" y2="148" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f1e9a6"/><stop offset=".48" stop-color="#b8c95a"/><stop offset="1" stop-color="#7f9138"/>
+    </linearGradient>
+    <filter id="glow" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="130" cy="151" rx="82" ry="18" stroke="#a9bf45" stroke-opacity=".35"/>
+  <g filter="url(#glow)" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M92 42h76v22c0 31-17 51-38 51S92 95 92 64z"/>
+    <path d="M92 55H67v17c0 19 14 34 34 35M168 55h25v17c0 19-14 34-34 35"/>
+    <path d="M130 115v23M103 138h54M92 153h76"/>
+    <path d="m130 64 8 16 18 3-13 12 3 18-16-8-16 8 3-18-13-12 18-3z" fill="url(#g)" fill-opacity=".62"/>
+  </g>
+</svg>

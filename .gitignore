@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+artifacts/
+.artifacts/
+TestResults/
+*.user
+*.suo
+*.log
+*.binlog
+*.tmp
+*.cache
+*.nupkg
+*.snupkg
+appsettings.*.local.json

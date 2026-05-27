@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" fill="none">
+  <defs>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(405 164) rotate(90) scale(154 220)">
+      <stop stop-color="#cfe879" stop-opacity=".5"/>
+      <stop offset=".55" stop-color="#9eb44d" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#9eb44d" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="405" cy="164" rx="260" ry="150" fill="url(#halo)"/>
+  <g filter="url(#glow)" stroke="#b8c95a" stroke-opacity=".78" stroke-linecap="round">
+    <circle cx="405" cy="148" r="110"/>
+    <ellipse cx="405" cy="148" rx="110" ry="34"/>
+    <ellipse cx="405" cy="148" rx="42" ry="110"/>
+    <path d="M295 148h220M405 38v220"/>
+    <path d="M323 76c51 24 107 24 164 0M323 220c51-24 107-24 164 0"/>
+    <ellipse cx="405" cy="284" rx="190" ry="34" stroke-dasharray="7 10"/>
+    <ellipse cx="405" cy="284" rx="118" ry="19" stroke-opacity=".44"/>
+  </g>
+  <g filter="url(#glow)" stroke="#d6d27b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M378 205h54v24c0 26-12 45-27 45s-27-19-27-45z"/>
+    <path d="M378 214h-20v15c0 17 10 29 25 31M432 214h20v15c0 17-10 29-25 31"/>
+    <path d="M405 274v36M383 310h44M365 326h80"/>
+  </g>
+  <g fill="#c79a4b" opacity=".8">
+    <circle cx="237" cy="100" r="2"/><circle cx="584" cy="116" r="2"/><circle cx="612" cy="198" r="1.8"/>
+    <circle cx="280" cy="246" r="1.6"/><circle cx="502" cy="48" r="1.7"/>
+  </g>
+</svg>

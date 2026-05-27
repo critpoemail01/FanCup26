@@ -1,0 +1,1794 @@
+@page "/"
+@using FanCup26.Application.Services
+@using FanCup26.Shared.Services
+@inject IFormFactor FormFactor
+@inject IFanCupDataService FanCupData
+@inject IUserAccountService AccountService
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+<PageTitle>FanCup26 | Mundial 2026</PageTitle>
+
+@if (_dashboard is null || _selectedMatch is null)
+{
+    <main class="loading-screen">
+        <div class="brand-word">FanCup<span>26</span></div>
+        <p>A carregar competição, rankings e previsões IA...</p>
+    </main>
+}
+else if (!_isAuthenticated)
+{
+    <main class="@PublicShellClass">
+        @if (_publicPanel != PublicPanel.Landing && _publicPanel != PublicPanel.ChooseCountry)
+        {
+            <header class="public-header source-public-header">
+                <button type="button" class="public-logo source-logo" @onclick="() => _publicPanel = PublicPanel.Landing" aria-label="FanCup26">
+                    <img src="_content/FanCup26.Shared/assets/professional/logo-fancup26.png" alt="FanCup26" />
+                </button>
+
+                <nav class="public-menu public-nav" aria-label="Menu público">
+                    <button type="button" class="@PublicButtonClass(PublicPanel.Landing)" @onclick="() => _publicPanel = PublicPanel.Landing">Início</button>
+                    <button type="button" class="@PublicButtonClass(PublicPanel.HowItWorks)" @onclick="() => _publicPanel = PublicPanel.HowItWorks">Como funciona</button>
+                    <button type="button" class="@PublicButtonClass(PublicPanel.PublicRankings)" @onclick="() => _publicPanel = PublicPanel.PublicRankings">Rankings</button>
+                    <button type="button" class="@PublicButtonClass(PublicPanel.About)" @onclick="() => _publicPanel = PublicPanel.About">Sobre</button>
+                </nav>
+
+                <div class="public-actions header-actions">
+                    <button type="button" class="ghost-action btn ghost @(PublicButtonClass(PublicPanel.Login))" @onclick="() => _publicPanel = PublicPanel.Login">
+                        <span class="action-icon icon-login" aria-hidden="true"></span>
+                        Entrar
+                    </button>
+                    <button type="button" class="solid-action btn primary @(PublicButtonClass(PublicPanel.Register))" @onclick="() => _publicPanel = PublicPanel.Register">
+                        <span class="action-icon icon-user-add" aria-hidden="true"></span>
+                        @PublicCountry.RegisterLabel
+                    </button>
+                </div>
+            </header>
+        }
+
+        @switch (_publicPanel)
+        {
+            case PublicPanel.Landing:
+                <div class="page-wrap source-home country-@PublicCountry.Code.ToLowerInvariant()">
+                    <header class="public-header source-public-header">
+                        <button type="button" class="logo source-logo" @onclick="() => _publicPanel = PublicPanel.Landing" aria-label="FanCup26">
+                            <img src="_content/FanCup26.Shared/assets/professional/logo-fancup26.png" alt="FanCup26" />
+                        </button>
+                        <button type="button" class="burger" aria-label="Abrir menu">&#9776;</button>
+                        <nav class="public-nav" aria-label="Menu público">
+                            <button type="button" class="active" @onclick="() => _publicPanel = PublicPanel.Landing">Início</button>
+                            <button type="button" @onclick="() => _publicPanel = PublicPanel.HowItWorks">Como funciona</button>
+                            <button type="button" @onclick="() => _publicPanel = PublicPanel.PublicRankings">Rankings</button>
+                            <button type="button" @onclick="() => _publicPanel = PublicPanel.About">Sobre</button>
+                        </nav>
+                        <div class="header-actions">
+                            <button type="button" class="ghost-action btn ghost" @onclick="() => _publicPanel = PublicPanel.Login">
+                                <span class="action-icon icon-login" aria-hidden="true"></span>
+                                Entrar
+                            </button>
+                            <button type="button" class="solid-action btn primary" @onclick="() => _publicPanel = PublicPanel.Register">
+                                <span class="action-icon icon-user-add" aria-hidden="true"></span>
+                                @PublicCountry.RegisterLabel
+                            </button>
+                        </div>
+                    </header>
+
+                    <main class="public-main">
+                        <div class="container">
+                            <section class="hero hero-extracted" aria-label="FanCup26">
+                                <img class="hero-extracted-img" src="_content/FanCup26.Shared/assets/professional/home-hero-banner-portugal.png" alt="FanCup26 - A tua paixão, a tua equipa, a tua taça." />
+                                <div class="hero-content">
+                                    <h1>A tua paixão.<br />A tua equipa.<br /><span class="green">A tua taça.</span></h1>
+                                    <p class="lead">Uma comunidade global de previsões de futebol para fãs em todo o mundo. Compete com amigos, sobe nos rankings internacionais e representa o teu país depois de criares conta.</p>
+                                    <div class="hero-actions">
+                                        <button type="button" class="btn ghost" @onclick="() => _publicPanel = PublicPanel.Login">
+                                            <span class="action-icon icon-login" aria-hidden="true"></span>
+                                            Entrar
+                                        </button>
+                                        <button type="button" class="btn primary" @onclick="() => _publicPanel = PublicPanel.Register">
+                                            <span class="action-icon icon-user-add" aria-hidden="true"></span>
+                                            Registar
+                                        </button>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="landing-features" aria-label="Destaques">
+                                <article class="feature-card country-first-card">
+                                    <div class="feature-flex">
+                                        <div class="feature-visual">
+                                            <img src="_content/FanCup26.Shared/assets/professional/card-icon-trophy.png" alt="" aria-hidden="true" />
+                                        </div>
+                                        <div>
+                                            <h3>Global por defeito</h3>
+                                            <p>Todos começam na mesma competição internacional. O teu país é escolhido durante o registo.</p>
+                                            <button type="button" class="learn" @onclick="() => _publicPanel = PublicPanel.HowItWorks">Como funciona <span aria-hidden="true">→</span></button>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="feature-card ranking">
+                                    <h3>Rankings globais</h3>
+                                    <div class="ranking-list">
+                                        <div class="ranking-row"><strong>1</strong><img src="_content/FanCup26.Shared/assets/professional/flag-brazil.png" alt="" aria-hidden="true" /><span>Brasil</span><b>70.480 pts</b></div>
+                                        <div class="ranking-row"><strong>2</strong><img src="_content/FanCup26.Shared/assets/professional/flag-spain.png" alt="" aria-hidden="true" /><span>Espanha</span><b>65.210 pts</b></div>
+                                        <div class="ranking-row"><strong>3</strong><img src="_content/FanCup26.Shared/assets/professional/flag-argentina.png" alt="" aria-hidden="true" /><span>Argentina</span><b>52.810 pts</b></div>
+                                    </div>
+                                    <button type="button" class="learn" @onclick="() => _publicPanel = PublicPanel.PublicRankings">Ver pontuação <span aria-hidden="true">→</span></button>
+                                    <div class="feature-visual">
+                                        <img src="_content/FanCup26.Shared/assets/professional/card-icon-globe.png" alt="" aria-hidden="true" />
+                                    </div>
+                                </article>
+                                <article class="feature-card friends">
+                                    <h3>Compete com amigos</h3>
+                                    <p>Cria duelos, compara previsões e descobre quem percebe mesmo de futebol. O jogo é melhor quando é partilhado.</p>
+                                    <button type="button" class="learn" @onclick="() => _publicPanel = PublicPanel.Register">Criar conta <span aria-hidden="true">→</span></button>
+                                    <img class="friend-photo" src="_content/FanCup26.Shared/assets/professional/card-icon-friends.jpg" alt="" aria-hidden="true" />
+                                </article>
+                            </section>
+
+                            <section class="marketing-band" aria-label="Porque FanCup26">
+                                <div class="marketing-story">
+                                    <span class="mini-label">Para fãs de futebol em todo o mundo</span>
+                                    <h2>Transforma conhecimento de futebol em pontos, rankings e competição entre amigos.</h2>
+                                    <p>FanCup26 é simples: cria conta, escolhe o teu país, faz previsões e desafia amigos. Sem apostas, sem prémios monetários: apenas competição social, orgulho e prova pública.</p>
+                                </div>
+                                <div class="marketing-points" aria-label="Razões para entrar">
+                                    <div><strong>Gratuito</strong><span>Entra sem pagar e joga por orgulho.</span></div>
+                                    <div><strong>Global</strong><span>Fãs de todos os países competem no mesmo palco.</span></div>
+                                    <div><strong>Claro</strong><span>Regras simples, pontuação visível e rankings públicos.</span></div>
+                                </div>
+                            </section>
+
+                            <section class="bottom-claim">
+                                <span class="claim-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" role="img">
+                                        <path d="M8 4h8v3.8c0 3.4-1.7 5.7-4 6.2-2.3-.5-4-2.8-4-6.2V4Z"></path>
+                                        <path d="M8 6H4.8c0 3.1 1.4 5.1 4 5.6"></path>
+                                        <path d="M16 6h3.2c0 3.1-1.4 5.1-4 5.6"></path>
+                                        <path d="M12 14v3.5"></path>
+                                        <path d="M8.5 20h7"></path>
+                                        <path d="M10 17.5h4"></path>
+                                    </svg>
+                                </span>
+                                <span>Uma competição global. Todos os fãs, todos os países, todos os jogos.</span>
+                                <button class="btn thin" type="button" @onclick="() => _publicPanel = PublicPanel.Register">
+                                    @PublicCountry.RegisterLabel
+                                </button>
+                            </section>
+                        </div>
+                    </main>
+                </div>
+                break;
+
+            case PublicPanel.HowItWorks:
+                <section class="public-info-page public-page hero-bg how-page professional-public-page source-how" style="--hero:url('_content/FanCup26.Shared/assets/professional/hero-how.jpg')">
+                    <div class="container">
+                        <div class="head-copy">
+                            <h1 class="page-title">COMO <span class="green">FUNCIONA</span></h1>
+                            <p class="subtitle">Cinco passos simples. Uma competição global.<br />A tua paixão. A tua equipa. Uma só taça.</p>
+                        </div>
+
+                        <section class="how-track" aria-label="Passos para jogar">
+                            @foreach (var step in HowSteps)
+                            {
+                                <article class="step-card">
+                                    <div class="step-num">@step.Number</div>
+                                    <h3>@step.Title</h3>
+                                    <p>@step.Text</p>
+                                    <img class="step-icon" src="@GetHowStepAsset(step.Number)" alt="" aria-hidden="true" />
+                                </article>
+                            }
+                        </section>
+
+                        <section class="notice how-notice">
+                            <div class="notice-icon-wrap">
+                                <img class="notice-icon" src="_content/FanCup26.Shared/assets/professional/how-no-money.svg" alt="" aria-hidden="true" />
+                            </div>
+                            <div class="notice-copy">
+                                <span class="mini-label">Jogo limpo</span>
+                                <h3>Sem apostas. Sem prémios monetários.</h3>
+                                <p>O objetivo é competir por orgulho, conhecimento e prova social. Cada ponto conta para ti, para os teus amigos e para a tua seleção.</p>
+                                <div class="notice-points"><span>Orgulho nacional</span><span>Ranking público</span><span>Desafios entre amigos</span></div>
+                            </div>
+                            <div class="notice-actions">
+                                <button type="button" class="ghost-action btn ghost" @onclick="() => _publicPanel = PublicPanel.Login"><span class="action-icon icon-login" aria-hidden="true"></span>Entrar</button>
+                                <button type="button" class="solid-action btn primary" @onclick="() => _publicPanel = PublicPanel.Register"><span class="action-icon icon-user-add" aria-hidden="true"></span>Registar</button>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+                break;
+
+            case PublicPanel.PublicRankings:
+                <section class="public-info-page public-page hero-bg rankings-public professional-public-page source-rankings" style="--hero:url('/_content/FanCup26.Shared/assets/professional/hero-rankings.jpg')">
+                    <div class="container">
+                        <div class="head-copy ranking-head">
+                            <h1 class="page-title">RANKINGS<br /><span class="green">EM DESTAQUE</span></h1>
+                            <p class="subtitle">Compete, soma pontos e ajuda a tua seleção a subir no ranking mundial.<br /><strong class="green">Cada ponto conta. Cada fã faz a diferença.</strong></p>
+                            <div class="rank-hero-list">
+                                <span class="rank-feature">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.7 7.8-7 10-4.3-2.2-7-5.6-7-10V6l7-3z" /><path d="M9 12l2 2 4-5" /></svg>
+                                    <span>100% gratuito</span>
+                                </span>
+                                <span class="rank-feature">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM16 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" /><path d="M2.5 21c.4-4.4 2.6-7 5.5-7s5.1 2.6 5.5 7M10.5 21c.4-4.4 2.6-7 5.5-7s5.1 2.6 5.5 7" /></svg>
+                                    <span>Comunidade global</span>
+                                </span>
+                                <span class="rank-feature">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-13h-7l1-7z" /></svg>
+                                    <span>Emoção em cada jogo</span>
+                                </span>
+                            </div>
+                            <div class="rank-snapshot" aria-label="Resumo dos rankings">
+                                <div>
+                                    <span>#1 país</span>
+                                    <strong>Brasil</strong>
+                                    <small>70.480 pts</small>
+                                </div>
+                                <div>
+                                    <span>#1 fã</span>
+                                    <strong>Miguel87</strong>
+                                    <small>12.450 pts</small>
+                                </div>
+                                <div>
+                                    <span>A tua seleção</span>
+                                    <strong>Top 3</strong>
+                                    <small>O topo é o alvo</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rank-grid-public">
+                            <article class="board rank-board">
+                                <div class="board-head">
+                                    <div class="rank-heading">
+                                        <span class="rank-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.7 4 5.7 4 9s-1.4 6.3-4 9M12 3c-2.6 2.7-4 5.7-4 9s1.4 6.3 4 9" /></svg></span>
+                                        <div><h2>Top países</h2><small>As seleções que mais somam pontos</small></div>
+                                    </div>
+                                </div>
+                                @foreach (var row in GlobalRankingRows.Take(8))
+                                {
+                                    <div class="@PublicRankRowClass(row.Position)">
+                                        <span>@row.Position</span>
+                                        <span class="person"><img src="@GetPublicFlagAsset(row.CountryCode)" alt="" aria-hidden="true" /><span>@row.CountryName</span></span>
+                                        <strong>@FormatPublicPoints(row.Points) pts</strong>
+                                    </div>
+                                }
+                                <button type="button" class="btn block thin rank-cta" @onclick="EnterApp">Ver ranking completo de países</button>
+                            </article>
+
+                            <article class="board rank-board fans-board">
+                                <div class="board-head">
+                                    <div class="rank-heading">
+                                        <span class="rank-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3" /><circle cx="16" cy="8" r="3" /><path d="M3 20c.4-4 2.3-6 5-6s4.6 2 5 6M11 20c.4-4 2.3-6 5-6s4.6 2 5 6" /></svg></span>
+                                        <div><h2>Top fãs globais</h2><small>Os fãs que mais pontuam no mundo</small></div>
+                                    </div>
+                                </div>
+                                @foreach (var row in PublicFanRows)
+                                {
+                                    <div class="@PublicRankRowClass(row.Position)">
+                                        <span>@row.Position</span>
+                                        <span class="person"><img src="@GetAvatarAsset(row.AvatarPosition)" alt="" aria-hidden="true" /><span>@row.Name</span></span>
+                                        <strong>@FormatPublicPoints(row.Points) pts</strong>
+                                    </div>
+                                }
+                                <button type="button" class="btn block thin rank-cta" @onclick="EnterApp">Ver ranking completo de fãs</button>
+                            </article>
+
+                            <article class="board rank-board friends-board">
+                                <div class="board-head">
+                                    <div class="rank-heading">
+                                        <span class="rank-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.2" /><circle cx="5.5" cy="9" r="2.4" /><circle cx="18.5" cy="9" r="2.4" /><path d="M5 20c.3-3.7 2.9-6 7-6s6.7 2.3 7 6M2 19c.2-2.5 1.4-4 3.5-4M22 19c-.2-2.5-1.4-4-3.5-4" /></svg></span>
+                                        <div><h2>Top amigos</h2><small>Compete com quem conheces</small></div>
+                                    </div>
+                                </div>
+                                <div class="rank-duel">
+                                    <div class="duel-player">
+                                        <strong>André</strong>
+                                        <div class="duel-score"><img src="@GetAvatarAsset(1)" alt="" aria-hidden="true" /><span><b>28</b><small>pts</small></span></div>
+                                    </div>
+                                    <div class="duel-vs">VS</div>
+                                    <div class="duel-player muted-player">
+                                        <strong>Tiago</strong>
+                                        <div class="duel-score"><span><b>23</b><small>pts</small></span><img src="@GetAvatarAsset(5)" alt="" aria-hidden="true" /></div>
+                                    </div>
+                                </div>
+                                @foreach (var friend in PublicFriendRankingRows)
+                                {
+                                    <div class="rank-row">
+                                        <span>@friend.Position</span>
+                                        <span class="person"><img src="@GetAvatarAsset(friend.AvatarPosition)" alt="" aria-hidden="true" /><span>@friend.Name</span></span>
+                                        <strong>@FormatPublicPoints(friend.Points) pts</strong>
+                                    </div>
+                                }
+                                <button type="button" class="btn block thin rank-cta" @onclick="EnterApp">Ver ranking completo de amigos</button>
+                            </article>
+                        </div>
+
+                        <section class="public-banners rank-banners">
+                            <div class="banner">
+                                <span class="rank-target-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /><path d="M12 12l6-6M18 6h3V3M18 6V3" /></svg></span>
+                                <span class="big">O objetivo</span>
+                                <span>Participa, desafia amigos e ajuda a tua seleção a chegar ao topo do mundo.</span>
+                            </div>
+                            <div class="banner portugal-banner">
+                                <img src="_content/FanCup26.Shared/assets/professional/trophy-neon-small.png" alt="" aria-hidden="true" />
+                                <span><b class="green">A tua seleção</b><br />O topo é o alvo.</span>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+                break;
+
+            case PublicPanel.About:
+                <section class="public-info-page public-page hero-bg about-public professional-public-page" style="--hero:url('_content/FanCup26.Shared/assets/professional/hero-about.jpg')">
+                    <div class="container">
+                        <div class="about-copy">
+                            <h1 class="page-title">FanCup26. <span class="green">Paixão, competição e orgulho nacional.</span></h1>
+                            <p>FanCup26 é uma competição social de previsões de futebol para fãs de todo o mundo.</p>
+                            <p>Escolhe o teu país, compete com amigos e desafia fãs internacionais numa experiência sem apostas.</p>
+                        </div>
+
+                        <section class="prize-strip">
+                            <img src="_content/FanCup26.Shared/assets/professional/trophy-neon-small.png" alt="" aria-hidden="true" />
+                            <p>O verdadeiro prémio é provar o teu conhecimento, ajudar o teu país a subir e ganhar direitos de orgulho contra amigos e rivais.</p>
+                        </section>
+
+                        <div class="about-grid">
+                            <article class="about-card">
+                                <b>01</b>
+                                <h2>Missão</h2>
+                                <p>Unir fãs de futebol numa competição justa, divertida e global.</p>
+                                <ul><li>Representa o teu país</li><li>Compete com amigos</li><li>Faz parte da comunidade</li></ul>
+                            </article>
+                            <article class="about-card">
+                                <b>02</b>
+                                <h2>Pontuação</h2>
+                                <p>Prevê resultados e soma pontos de acordo com a precisão das tuas escolhas.</p>
+                                <ul><li>Resultado exato</li><li>Vencedor correto</li><li>Detalhes do jogo</li></ul>
+                            </article>
+                            <article class="about-card">
+                                <b>03</b>
+                                <h2>Jogo limpo</h2>
+                                <p>Regras claras, ranking público e foco total em diversão competitiva.</p>
+                                <ul><li>Sem apostas</li><li>Sem prémios monetários</li><li>Critérios iguais</li></ul>
+                            </article>
+                            <article class="about-card">
+                                <b>04</b>
+                                <h2>Comunidade global</h2>
+                                <p>Todos os países, todos os fãs e todos os jogos numa só competição.</p>
+                                <ul><li>Rankings por país</li><li>Desafios entre amigos</li><li>Partilha e celebra</li></ul>
+                            </article>
+                        </div>
+
+                        <section class="footer-slogan about-slogan">
+                            <strong>Sem apostas. Sem prémios materiais.</strong>
+                            <span>O prémio é ver o teu país no topo e ser o melhor entre amigos e o mundo.</span>
+                        </section>
+                    </div>
+                </section>
+                break;
+
+            case PublicPanel.Login:
+                <section class="public-info-page auth-responsive auth-page auth-login">
+                    <div class="auth-hero-copy">
+                        <h1>A tua paixão.<br />O teu país. <span>A tua taça.</span></h1>
+                        <p>Compete com os teus amigos e com fãs de todo o mundo. Cada ponto conta para a tua seleção subir no ranking global.</p>
+                        <div class="auth-login-highlights" aria-label="Destaques">
+                            <span>Ranking global</span>
+                            <span>Duelos entre amigos</span>
+                            <span>Sem apostas</span>
+                        </div>
+                        <span class="auth-trophy" aria-hidden="true"></span>
+                    </div>
+                    <div class="auth-card">
+                        <h1>Entra na tua conta</h1>
+                        <p class="auth-card-subtitle">Continua a competir pela tua seleção.</p>
+                        <label>Email<input placeholder="O teu email" @bind="_loginEmail" @bind:event="oninput" /></label>
+                        <label>Palavra-passe<input placeholder="A tua palavra-passe" type="password" @bind="_loginPassword" @bind:event="oninput" /></label>
+                        <div class="auth-row"><label><input type="checkbox" checked /> Lembrar-me</label><button type="button" @onclick="() => _publicPanel = PublicPanel.RecoverPassword">Esqueceste-te da palavra-passe?</button></div>
+                        @if (!string.IsNullOrWhiteSpace(_authStatus))
+                        {
+                            <p>@_authStatus</p>
+                        }
+                        <button type="button" class="solid-action large" @onclick="HandleLoginAsync">Entrar</button>
+                        <div class="auth-separator">ou</div>
+                        <button type="button" class="ghost-action large">Continuar com Google</button>
+                        <p>Ainda não tens conta? <button type="button" @onclick="() => _publicPanel = PublicPanel.Register">Registar</button></p>
+                    </div>
+                </section>
+                break;
+
+            case PublicPanel.Register:
+                <section class="public-info-page auth-responsive auth-page auth-register">
+                    <div class="auth-hero-copy">
+                        <h1>Cria a tua conta e <span>entra na competição global</span></h1>
+                        <p>Escolhe o teu país no próximo passo, compete com fãs de todo o mundo e soma pontos para a tua seleção.</p>
+                        <div class="auth-flag-stage" aria-hidden="true"><span class="portugal-flag"></span><span class="css-trophy"></span></div>
+                    </div>
+                    <div class="auth-card">
+                        <h1>Cria a tua conta</h1>
+                        <input placeholder="Nome de utilizador" @bind="_registerDisplayName" @bind:event="oninput" />
+                        <input placeholder="Email" @bind="_registerEmail" @bind:event="oninput" />
+                        <input placeholder="Palavra-passe" type="password" @bind="_registerPassword" @bind:event="oninput" />
+                        <input placeholder="Confirmar palavra-passe" type="password" @bind="_registerPasswordConfirmation" @bind:event="oninput" />
+                        <button type="button" class="country-select-button">País escolhido no próximo passo</button>
+                        <label class="terms-line"><input type="checkbox" @bind="_acceptedTerms" /> Li e aceito os Termos e Condições e a Política de Privacidade.</label>
+                        @if (!string.IsNullOrWhiteSpace(_authStatus))
+                        {
+                            <p>@_authStatus</p>
+                        }
+                        <button type="button" class="solid-action large" @onclick="BeginRegistrationAsync">Continuar</button>
+                        <div class="auth-separator">ou</div>
+                        <button type="button" class="ghost-action large">Continuar com Google</button>
+                        <p>Já tens conta? <button type="button" @onclick="() => _publicPanel = PublicPanel.Login">Entrar</button></p>
+                    </div>
+                </section>
+                break;
+
+            case PublicPanel.RecoverPassword:
+                <section class="public-info-page auth-responsive auth-page auth-recover">
+                    <div class="auth-hero-copy">
+                        <h1>Recupera<br />o acesso</h1>
+                        <p>Insere o teu email e enviamos instruções para voltares à competição.</p>
+                        <span class="auth-ball" aria-hidden="true"></span>
+                    </div>
+                    <div class="auth-card">
+                        <h1>Recuperar palavra-passe</h1>
+                        <p>Volta a competir pelo teu país em poucos passos.</p>
+                        <label>Email<input placeholder="O teu email" /></label>
+                        <button type="button" class="solid-action large">Enviar instruções</button>
+                        <p><button type="button" @onclick="() => _publicPanel = PublicPanel.Login">Voltar ao login</button></p>
+                    </div>
+                </section>
+                break;
+
+            case PublicPanel.ChooseCountry:
+                <section class="public-info-page country-choice-page country-page country-@PublicCountry.Code.ToLowerInvariant()">
+                    <header class="choice-top country-header">
+                        <button type="button" class="public-logo source-logo" @onclick="() => _publicPanel = PublicPanel.Landing" aria-label="FanCup26">
+                            <img src="_content/FanCup26.Shared/assets/professional/logo-fancup26-app.png" alt="FanCup26" />
+                        </button>
+                        <button type="button" class="user-menu user-pill">Nova conta <span class="green">&#9662;</span></button>
+                    </header>
+                    <main class="choice-content country-main">
+                        <section class="country-copy">
+                            <h1>Qual é o teu <span class="green">país?</span></h1>
+                            <p class="subtitle">Escolhe a seleção que vais representar em todas as competições.</p>
+                            <div class="search"><span aria-hidden="true">&#9906;</span><span>Pesquisar país...</span></div>
+                            <div class="country-grid-choice country-grid">
+                                @foreach (var country in ChoiceCountries)
+                                {
+                                    <button type="button" class="country-option @(country.Code == PublicCountry.Code ? "active is-active" : "")" @onclick="() => _publicCountryCode = country.Code">
+                                        <img src="@GetPublicFlagAsset(country.Code)" alt="" aria-hidden="true" />
+                                        <span>@country.Name</span>
+                                        @if (country.Code == PublicCountry.Code)
+                                        {
+                                            <span class="check">&#10003;</span>
+                                        }
+                                    </button>
+                                }
+                            </div>
+                            <div class="country-info"><div class="circle">#</div><span>Cada ponto teu ajuda o teu país<br />a subir no ranking mundial.</span></div>
+                        </section>
+                    </main>
+                    <button type="button" class="solid-action btn primary large confirm-country country-confirm" @onclick="CompleteRegistrationAsync">Confirmar país <span style="margin-left:auto">&#8594;</span></button>
+                </section>
+                break;
+        }
+
+        @if (ShowPublicFooter)
+        {
+            <footer class="public-site-footer" aria-label="Rodapé FanCup26">
+                <div class="footer-partners" aria-label="Parceiros oficiais">
+                    <span class="footer-label">Parceiros Oficiais</span>
+                    <span class="footer-divider" aria-hidden="true"></span>
+                    <a class="partner-logo kyper-logo" href="https://kyper.drt-group.com/" target="_blank" rel="noopener noreferrer" aria-label="KYPER">
+                        <span class="kyper-word">KYPER</span>
+                        <span class="kyper-shield" aria-hidden="true"></span>
+                    </a>
+                    <a class="partner-logo drt-logo" href="https://drt-group.com/" target="_blank" rel="noopener noreferrer" aria-label="DRT Group">
+                        <span class="drt-word">DRT</span>
+                        <span class="drt-group">GROUP</span>
+                        <span class="drt-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+                    </a>
+                </div>
+
+                <div class="footer-legal">
+                    <p>FanCup26 © 2026 Advance - Todos os direitos reservados.</p>
+                </div>
+
+                <nav class="footer-social" aria-label="Redes sociais">
+                    <a class="site-link" href="https://advance.com.pt/" target="_blank" rel="noopener noreferrer" aria-label="Site Advance">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M3.6 12h16.8"></path>
+                            <path d="M12 3c2.2 2.4 3.4 5.4 3.4 9s-1.2 6.6-3.4 9"></path>
+                            <path d="M12 3C9.8 5.4 8.6 8.4 8.6 12s1.2 6.6 3.4 9"></path>
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com/advancecodingexperts" target="_blank" rel="noopener noreferrer" aria-label="Facebook Advance">f</a>
+                    <a href="https://www.linkedin.com/company/advancecodingexperts" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Advance">in</a>
+                </nav>
+            </footer>
+        }
+    </main>
+}
+else
+{
+    <main class="app-frame app-shell dashboard-page product-flow-page dashboard-focus-page">
+        <aside class="app-sidebar sidebar" aria-label="Menu principal">
+            <a class="sidebar-logo side-logo" href="#" @onclick="() => SetScreen(AppScreen.Inicio)">
+                <img src="_content/FanCup26.Shared/assets/professional/logo-fancup26.png" alt="FanCup26" />
+            </a>
+
+            <nav class="app-nav side-nav">
+                @foreach (var item in NavItems)
+                {
+                    <button type="button" class="side-link @ScreenClass(item.Screen)" @onclick="() => SetScreen(item.Screen)">
+                        <span class="nav-ico">@item.Code</span>
+                        <span>@item.Label</span>
+                    </button>
+                }
+            </nav>
+
+            <section class="mission-panel side-motive">
+                <h4>FanCup26</h4>
+                <p>Resumo de jogos, pontos, amigos e rankings num só ecrã.</p>
+                <b>Portugal no mundo: #3</b>
+            </section>
+        </aside>
+
+        <section class="app-main">
+            <header class="app-topbar app-top">
+                <nav class="public-links" aria-label="Páginas públicas">
+                    <button type="button" @onclick="() => _publicPanel = PublicPanel.Landing">Início</button>
+                    <button type="button" @onclick="() => _publicPanel = PublicPanel.HowItWorks">Como funciona</button>
+                    <button type="button" @onclick="() => _publicPanel = PublicPanel.PublicRankings">Rankings</button>
+                    <button type="button" @onclick="() => _publicPanel = PublicPanel.About">Sobre</button>
+                </nav>
+
+                <div class="identity-zone">
+                    <select aria-label="País representado" value="@_dashboard.CurrentCountryCode" @onchange="ChangeCountryAsync">
+                        <option value="PT">Portugal</option>
+                        <option value="BR">Brasil</option>
+                        <option value="MX">México</option>
+                        <option value="US">Estados Unidos</option>
+                        <option value="CA">Canadá</option>
+                        <option value="AR">Argentina</option>
+                        <option value="FR">França</option>
+                    </select>
+                    <button type="button" class="user-menu" @onclick="() => SetScreen(AppScreen.Perfil)">
+                        <span>R11</span>
+                        Ricardo_11
+                    </button>
+                </div>
+            </header>
+
+            @switch (_activeScreen)
+            {
+                case AppScreen.Inicio:
+                    <section class="screen dashboard-screen">
+                        <div class="screen-heading">
+                            <p>Início</p>
+                            <h1>A tua paixão. O teu país. A tua taça.</h1>
+                            <span>Compete com fãs e amigos. Cada ponto conta para Portugal subir no ranking global.</span>
+                        </div>
+
+                        @if (IsWebBrowser)
+                        {
+                            <section class="sponsor-banner" aria-label="Publicidade">
+                                <div>
+                                    <small>Patrocinador oficial</small>
+                                    <strong>Viva a emoção da Copa</strong>
+                                    <span>Tecnologia, dados e paixão.</span>
+                                </div>
+                                <b>Advance</b>
+                            </section>
+                        }
+
+                        <div class="dashboard-grid">
+                            <article class="panel next-match">
+                                <div class="panel-title">
+                                    <span>Próximo jogo</span>
+                                    <b>@FeaturedMatch.Kickoff.ToString("dd MMM HH:mm") UTC</b>
+                                </div>
+                                <div class="teams-faceoff">
+                                    <div>
+                                        <small>@FeaturedMatch.TeamA.Code</small>
+                                        <strong>@FeaturedMatch.TeamA.Name</strong>
+                                    </div>
+                                    <span>VS</span>
+                                    <div>
+                                        <small>@FeaturedMatch.TeamB.Code</small>
+                                        <strong>@FeaturedMatch.TeamB.Name</strong>
+                                    </div>
+                                </div>
+                                <dl class="compact-stats">
+                                    <div>
+                                        <dt>Cidade</dt>
+                                        <dd>@FeaturedMatch.City.Name</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Golos IA</dt>
+                                        <dd>@FeaturedMatch.AiProjection.ExpectedGoals.ToString("0.00")</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Penáltis</dt>
+                                        <dd>@FeaturedMatch.AiProjection.PenaltiesChance.ToString("0.0")%</dd>
+                                    </div>
+                                </dl>
+                                <button type="button" @onclick="() => SelectMatchForPrediction(FeaturedMatch)">Ver detalhe do jogo</button>
+                            </article>
+
+                            <article class="panel quick-prediction">
+                                <div class="panel-title">
+                                    <span>Previsão rápida</span>
+                                    <b>@WinnerLabel(_draft.Winner)</b>
+                                </div>
+                                <div class="segmented">
+                                    <button type="button" class="@WinnerButtonClass(PredictionWinner.TeamA)" @onclick="() => SetWinner(PredictionWinner.TeamA)">Portugal</button>
+                                    <button type="button" class="@WinnerButtonClass(PredictionWinner.Draw)" @onclick="() => SetWinner(PredictionWinner.Draw)">Empate</button>
+                                    <button type="button" class="@WinnerButtonClass(PredictionWinner.TeamB)" @onclick="() => SetWinner(PredictionWinner.TeamB)">Rival</button>
+                                </div>
+                                <div class="goal-control">
+                                    <span>Quantos golos?</span>
+                                    <div>
+                                        <button type="button" @onclick="() => ChangeGoals(-1)">-</button>
+                                        <strong>@_draft.Goals</strong>
+                                        <button type="button" @onclick="() => ChangeGoals(1)">+</button>
+                                    </div>
+                                </div>
+                                <button class="primary-button" type="button" @onclick="SavePredictionAsync">Confirmar previsão</button>
+                                <small>@_formStatus</small>
+                            </article>
+
+                            <article class="panel rank-summary">
+                                <div class="panel-title">
+                                    <span>Ranking</span>
+                                    <a href="#" @onclick="() => SetScreen(AppScreen.Rankings)">Ver ranking completo</a>
+                                </div>
+                                <div class="country-rank">
+                                    <span>Portugal</span>
+                                    <strong>#3</strong>
+                                    <small>+2 posições esta semana</small>
+                                </div>
+                                @foreach (var row in _dashboard.HumanRanking.Take(3))
+                                {
+                                    <div class="mini-rank-row">
+                                        <b>@row.Position</b>
+                                        <span>@row.DisplayName</span>
+                                        <strong>@row.Points.ToString("N0") pts</strong>
+                                    </div>
+                                }
+                            </article>
+
+                            <article class="panel activity-feed">
+                                <div class="panel-title">
+                                    <span>A tua atividade recente</span>
+                                    <b>Hoje</b>
+                                </div>
+                                @for (var i = 0; i < RecentActivities.Count; i++)
+                                {
+                                    var activity = RecentActivities[i];
+                                    <div class="activity-row">
+                                        <span></span>
+                                        <p>@activity</p>
+                                        <b>+@((i + 1) * 5) pts</b>
+                                    </div>
+                                }
+                            </article>
+
+                            <article class="panel stat-strip">
+                                <span>Total de pontos</span>
+                                <strong>64.320</strong>
+                                <small>12 previsões certas nos últimos 18 jogos</small>
+                            </article>
+
+                            <article class="panel country-progress">
+                                <div class="panel-title">
+                                    <span>Portugal no caminho certo</span>
+                                    <b>#3 para #2</b>
+                                </div>
+                                <div class="progress-line">
+                                    <span style="width:78%"></span>
+                                </div>
+                                <p>Faltam 18.450 pontos para ultrapassar o Brasil.</p>
+                            </article>
+
+                            <article class="panel dashboard-cta">
+                                <div>
+                                    <span>Compete. Conecta. Representa.</span>
+                                    <p>Desafia amigos, supera fãs de todo o mundo e leva Portugal ao topo do ranking global.</p>
+                                </div>
+                                <b>3</b><small>Amigos ativos</small>
+                                <b>12</b><small>Desafios jogados</small>
+                                <b>78%</b><small>Taxa de acertos</small>
+                                <b>64.320</b><small>Pontos totais</small>
+                                <button type="button" @onclick="() => SetScreen(AppScreen.Rankings)">Ver todas as estatísticas</button>
+                            </article>
+                        </div>
+                    </section>
+                    break;
+
+                case AppScreen.Jogos:
+                    <section class="screen games-screen">
+                        <div class="screen-heading">
+                            <p>Jogos</p>
+                            <h1>Todos os jogos</h1>
+                            <span>Consulta os próximos jogos e faz as tuas previsões antes do apito inicial.</span>
+                        </div>
+
+                        <div class="games-layout">
+                            <section class="panel game-list">
+                                <div class="tabs-row">
+                                    <button type="button" class="is-active">Hoje</button>
+                                    <button type="button">Próximos</button>
+                                    <button type="button">Concluídos</button>
+                                </div>
+
+                                @foreach (var match in _dashboard.Matches)
+                                {
+                                    <article class="match-row @(match.Id == _selectedMatch.Id ? "is-selected" : "")">
+                                        <button type="button" @onclick="() => SelectMatchForPrediction(match)">
+                                            <small>@match.Stage</small>
+                                            <strong>@match.TeamA.Name <span>vs</span> @match.TeamB.Name</strong>
+                                            <em>@match.City.Name, @match.City.Country</em>
+                                        </button>
+                                        <div class="row-picks">
+                                            <button type="button" @onclick="() => SetMatchWinner(match, PredictionWinner.TeamA)">1</button>
+                                            <button type="button" @onclick="() => SetMatchWinner(match, PredictionWinner.Draw)">X</button>
+                                            <button type="button" @onclick="() => SetMatchWinner(match, PredictionWinner.TeamB)">2</button>
+                                        </div>
+                                    </article>
+                                }
+                            </section>
+
+                            <aside class="panel prediction-detail">
+                                <div class="panel-title">
+                                    <span>Liga das Nações - fase de grupos</span>
+                                    <b>@_selectedMatch.Code</b>
+                                </div>
+                                <div class="teams-faceoff compact">
+                                    <div>
+                                        <small>@_selectedMatch.TeamA.Code</small>
+                                        <strong>@_selectedMatch.TeamA.Name</strong>
+                                    </div>
+                                    <span>VS</span>
+                                    <div>
+                                        <small>@_selectedMatch.TeamB.Code</small>
+                                        <strong>@_selectedMatch.TeamB.Name</strong>
+                                    </div>
+                                </div>
+                                <div class="prediction-stack">
+                                    <label>
+                                        Quem vence?
+                                        <div class="segmented">
+                                            <button type="button" class="@WinnerButtonClass(PredictionWinner.TeamA)" @onclick="() => SetWinner(PredictionWinner.TeamA)">1</button>
+                                            <button type="button" class="@WinnerButtonClass(PredictionWinner.Draw)" @onclick="() => SetWinner(PredictionWinner.Draw)">X</button>
+                                            <button type="button" class="@WinnerButtonClass(PredictionWinner.TeamB)" @onclick="() => SetWinner(PredictionWinner.TeamB)">2</button>
+                                        </div>
+                                    </label>
+                                    <label>
+                                        Quantos golos?
+                                        <div class="goal-control inline">
+                                            <button type="button" @onclick="() => ChangeGoals(-1)">-</button>
+                                            <strong>@_draft.Goals</strong>
+                                            <button type="button" @onclick="() => ChangeGoals(1)">+</button>
+                                        </div>
+                                    </label>
+                                    <div class="toggle-row">
+                                        <label><input type="checkbox" checked="@_draft.ExtraTime" @onchange="ToggleExtraTime" /> Prolongamento</label>
+                                        <label><input type="checkbox" checked="@_draft.Penalties" @onchange="TogglePenalties" /> Penáltis</label>
+                                    </div>
+                                </div>
+                                <div class="ai-compare">
+                                    <span>A tua previsão</span>
+                                    <strong>@WinnerLabel(_draft.Winner), @_draft.Goals golos</strong>
+                                    <span>IA FanCup26</span>
+                                    <strong>@WinnerLabel(_selectedMatch.AiProjection.Pick), @_selectedMatch.AiProjection.ExpectedGoals.ToString("0.0") golos</strong>
+                                </div>
+                                <button class="primary-button" type="button" @onclick="SavePredictionAsync">Guardar previsão</button>
+                            </aside>
+                        </div>
+                    </section>
+                    break;
+
+                case AppScreen.AoVivo:
+                    <section class="screen live-screen">
+                        <div class="screen-heading">
+                            <p>Ao vivo</p>
+                            <h1>Sente cada momento. Marca cada ponto.</h1>
+                            <span>Acompanha jogos em direto, eventos e o impacto na tua pontuação.</span>
+                        </div>
+
+                        <div class="live-layout">
+                            <section class="panel live-scoreboard">
+                                <div class="live-badge">Ao vivo</div>
+                                <div class="scoreline">
+                                    <strong>@LiveMatch.TeamA.Name</strong>
+                                    <span>2 - 1</span>
+                                    <strong>@LiveMatch.TeamB.Name</strong>
+                                </div>
+                                <div class="minute-bar"><span style="width:63%"></span></div>
+                                <small>63' - jogo em @LiveMatch.City.Name</small>
+                                <div class="moment-grid">
+                                    <article><span>Remates</span><b>10 / 7</b></article>
+                                    <article><span>Posse</span><b>58% / 42%</b></article>
+                                    <article><span>Cantos</span><b>5 / 3</b></article>
+                                    <article><span>Faltas</span><b>7 / 9</b></article>
+                                </div>
+                            </section>
+
+                            <section class="panel live-events">
+                                <div class="panel-title">
+                                    <span>Atividade em direto</span>
+                                    <b>+30 pts possíveis</b>
+                                </div>
+                                @foreach (var item in LiveEvents)
+                                {
+                                    <div class="timeline-row">
+                                        <b>@item.Minute'</b>
+                                        <span>@item.Text</span>
+                                    </div>
+                                }
+                            </section>
+
+                            <aside class="panel live-points">
+                                <div class="panel-title">
+                                    <span>Resumo da tua previsão</span>
+                                    <b>@WinnerLabel(_draft.Winner)</b>
+                                </div>
+                                <p>Se o resultado atual se mantiver, somas pontos por vencedor e tendência de golos.</p>
+                                <ul>
+                                    <li>Acertar vencedor: +10 pts</li>
+                                    <li>Acertar golos aproximados: +4 pts</li>
+                                    <li>Prolongamento/Penáltis: +3 pts cada</li>
+                                </ul>
+                            </aside>
+                        </div>
+                    </section>
+                    break;
+
+                case AppScreen.Rankings:
+                    <section class="screen rankings-screen">
+                        <div class="screen-heading">
+                            <p>Rankings</p>
+                            <h1>Compete. Ajuda Portugal a subir.</h1>
+                            <span>Cada ponto conta. A tua precisão ajuda Portugal a subir no ranking global.</span>
+                        </div>
+
+                        <div class="rankings-layout">
+                            <section class="panel ranking-table">
+                                <div class="tabs-row">
+                                    <button type="button" class="@(!_showAiRanking ? "is-active" : "")" @onclick="() => _showAiRanking = false">Amigos</button>
+                                    <button type="button">Países</button>
+                                    <button type="button" class="@(_showAiRanking ? "is-active" : "")" @onclick="() => _showAiRanking = true">IA global</button>
+                                </div>
+                                @foreach (var row in CurrentRanking())
+                                {
+                                    <article class="ranking-line @(row.IsCurrentUser ? "is-you" : "")">
+                                        <b>@row.Position</b>
+                                        <span>@row.DisplayName</span>
+                                        <em>@row.CountryName</em>
+                                        <strong>@row.Points.ToString("N0") pts</strong>
+                                    </article>
+                                }
+                            </section>
+
+                            <section class="panel country-ranking">
+                                <div class="panel-title">
+                                    <span>Ranking de países</span>
+                                    <b>Atualizado agora</b>
+                                </div>
+                                @foreach (var row in _dashboard.CountryRanking)
+                                {
+                                    <article class="ranking-line @(row.CountryCode == _dashboard.CurrentCountryCode ? "is-you" : "")">
+                                        <b>@row.Position</b>
+                                        <span>@row.CountryName</span>
+                                        <em>@row.Players.ToString("N0") jogadores</em>
+                                        <strong>@row.Accuracy.ToString("0.0")%</strong>
+                                    </article>
+                                }
+                            </section>
+
+                            <aside class="panel world-card">
+                                <span>Portugal no mundo</span>
+                                <strong>#3</strong>
+                                <small>A caminho do #1</small>
+                                <div class="progress-line"><span style="width:78%"></span></div>
+                                <p>Juntos, levamos Portugal ao topo.</p>
+                            </aside>
+
+                            <section class="panel evolution-chart">
+                                <div class="panel-title">
+                                    <span>Evolução de Portugal</span>
+                                    <b>Últimos 7 dias</b>
+                                </div>
+                                <div class="chart-bars">
+                                    @foreach (var value in new[] { 28, 34, 42, 50, 61, 68, 78 })
+                                    {
+                                        <span style="height:@value%"></span>
+                                    }
+                                </div>
+                            </section>
+                        </div>
+                    </section>
+                    break;
+
+                case AppScreen.Amigos:
+                    <section class="screen friends-screen">
+                        <div class="screen-heading">
+                            <p>Amigos</p>
+                            <h1>Desafia os teus amigos. Ganha pontos. Faz Portugal subir.</h1>
+                            <span>Cria ligas privadas, envia convites e acompanha desafios ativos.</span>
+                        </div>
+
+                        <div class="friends-layout">
+                            <section class="panel friends-league">
+                                <div class="panel-title">
+                                    <span>Liga de amigos</span>
+                                    <button type="button">Ver liga completa</button>
+                                </div>
+                                @foreach (var friend in FriendRows)
+                                {
+                                    <article class="ranking-line">
+                                        <b>@friend.Position</b>
+                                        <span>@friend.Name</span>
+                                        <em>@friend.Record</em>
+                                        <strong>@friend.Points.ToString("N0") pts</strong>
+                                    </article>
+                                }
+                            </section>
+
+                            <section class="panel invite-panel">
+                                <div class="panel-title">
+                                    <span>Convida amigos</span>
+                                    <b>+25 pts</b>
+                                </div>
+                                <p>Partilha o teu convite e traz mais fãs para a competição.</p>
+                                <div class="invite-actions">
+                                    <button type="button">WhatsApp</button>
+                                    <button type="button">Mensagem</button>
+                                    <button type="button">Copiar link</button>
+                                </div>
+                            </section>
+
+                            <section class="panel challenge-panel">
+                                <div class="panel-title">
+                                    <span>Desafios ativos</span>
+                                    <b>3</b>
+                                </div>
+                                @foreach (var challenge in Challenges)
+                                {
+                                    <article class="challenge-row">
+                                        <span>@challenge</span>
+                                        <button type="button">Aceitar</button>
+                                    </article>
+                                }
+                            </section>
+
+                            <aside class="panel user-country-card mini">
+                                <span>O teu cartão de Portugal</span>
+                                <strong>Ricardo_11</strong>
+                                <b>#3</b>
+                                <small>64.320 pts</small>
+                            </aside>
+                        </div>
+                    </section>
+                    break;
+
+                case AppScreen.Cartao:
+                    <section class="screen card-screen">
+                        <div class="screen-heading">
+                            <p>Cartão</p>
+                            <h1>Mostra ao mundo quem representas.</h1>
+                            <span>Partilha o teu cartão FanCup26 e desafia os teus amigos.</span>
+                        </div>
+
+                        <div class="card-layout">
+                            <section class="share-preview user-country-card">
+                                <small>O teu cartão FanCup26</small>
+                                <strong>Ricardo_11</strong>
+                                <span>Portugal</span>
+                                <div class="card-points">
+                                    <b>64.320</b>
+                                    <em>pts</em>
+                                </div>
+                                <div class="card-metrics">
+                                    <span>#3 país</span>
+                                    <span>12 certas</span>
+                                    <span>78% precisão</span>
+                                </div>
+                            </section>
+
+                            <section class="panel customize-card">
+                                <div class="panel-title">
+                                    <span>Personaliza o teu cartão</span>
+                                    <b>Pré-visualização</b>
+                                </div>
+                                <label>
+                                    Tema
+                                    <select>
+                                        <option>Estádio verde</option>
+                                        <option>Dourado campeão</option>
+                                        <option>Neon noturno</option>
+                                    </select>
+                                </label>
+                                <label>
+                                    Mensagem
+                                    <input value="A tua paixão. O teu país. A tua competição." />
+                                </label>
+                                <div class="toggle-row">
+                                    <label><input type="checkbox" checked /> Mostrar bandeira</label>
+                                    <label><input type="checkbox" checked /> Mostrar estatísticas</label>
+                                </div>
+                            </section>
+
+                            <section class="panel share-actions">
+                                <div class="panel-title">
+                                    <span>Partilha e desafia</span>
+                                    <b>Sem prémios monetários</b>
+                                </div>
+                                <button class="primary-button" type="button">Partilhar cartão</button>
+                                <button type="button">Transferir imagem</button>
+                                <button type="button">Copiar link</button>
+                            </section>
+                        </div>
+                    </section>
+                    break;
+
+                case AppScreen.Perfil:
+                    <section class="screen profile-screen">
+                        <div class="screen-heading">
+                            <p>Perfil</p>
+                            <h1>O teu perfil.</h1>
+                            <span>Acompanha o teu percurso, estatísticas e representação de Portugal.</span>
+                        </div>
+
+                        <div class="profile-layout">
+                            <section class="panel profile-hero">
+                                <div class="avatar">R11</div>
+                                <div>
+                                    <h2>Ricardo_11</h2>
+                                    <span>Portugal desde junho 2025</span>
+                                    <div class="level-line"><span style="width:62%"></span></div>
+                                    <small>Nível 12 - Ligas das Nações</small>
+                                </div>
+                                <strong>64.320 pts</strong>
+                            </section>
+
+                            <section class="panel profile-stats">
+                                @foreach (var stat in ProfileStats)
+                                {
+                                    <article>
+                                        <span>@stat.Label</span>
+                                        <strong>@stat.Value</strong>
+                                    </article>
+                                }
+                            </section>
+
+                            <section class="panel recent-activity">
+                                <div class="panel-title">
+                                    <span>Atividade recente</span>
+                                    <b>Hoje</b>
+                                </div>
+                                @foreach (var activity in RecentActivities)
+                                {
+                                    <div class="activity-row">
+                                        <span></span>
+                                        <p>@activity</p>
+                                        <b>+10 pts</b>
+                                    </div>
+                                }
+                            </section>
+
+                            <section class="panel account-settings">
+                                <div class="panel-title">
+                                    <span>Definições da conta</span>
+                                    <button type="button">Editar perfil</button>
+                                </div>
+                                <a href="#">Notificações</a>
+                                <a href="#">Privacidade</a>
+                                <a href="#">Métodos de pagamento</a>
+                                <a href="#">Termos e regulamento</a>
+                            </section>
+                        </div>
+                    </section>
+                    break;
+            }
+
+        </section>
+
+        <nav class="mobile-tabbar" aria-label="Navegação mobile">
+            @foreach (var item in NavItems.Take(5))
+            {
+                <button type="button" class="@ScreenClass(item.Screen)" @onclick="() => SetScreen(item.Screen)">
+                    @item.Label
+                </button>
+            }
+        </nav>
+    </main>
+}
+
+@code {
+    private static readonly IReadOnlyList<AppNavItem> NavItems =
+    [
+        new(AppScreen.Inicio, "IN", "Início"),
+        new(AppScreen.Jogos, "JG", "Jogos"),
+        new(AppScreen.AoVivo, "AV", "Ao vivo"),
+        new(AppScreen.Rankings, "RK", "Rankings"),
+        new(AppScreen.Amigos, "AM", "Amigos"),
+        new(AppScreen.Cartao, "CA", "Cartão"),
+        new(AppScreen.Perfil, "PF", "Perfil")
+    ];
+
+    private static readonly IReadOnlyList<string> RecentActivities =
+    [
+        "Acertaste no vencedor Portugal x Espanha.",
+        "Subiste uma posição no ranking nacional.",
+        "Ganhaste pontos por previsão de golos.",
+        "Desafio de amigos concluído."
+    ];
+
+    private static readonly IReadOnlyList<HowStep> HowSteps =
+    [
+        new(1, "Cria a tua conta", "Entra com Google ou Apple e junta-te à comunidade global de fãs.", "⚑"),
+        new(2, "Prevê vencedor e resultado", "Em cada jogo, começas pelo essencial: quem vence e qual é o resultado.", "☑"),
+        new(3, "Abre o detalhe do jogo", "Queres arriscar mais? Prevê cartões, cantos, penáltis, remates, passes e outros dados.", "☆"),
+        new(4, "Soma pontos e sobe", "Cada acerto conta para o teu ranking global, para o teu ranking nacional e para o teu país.", "♕"),
+        new(5, "Partilha e desafia", "Cria duelos, convida amigos e transforma cada jogo numa disputa social.", "☍")
+    ];
+
+    private static readonly IReadOnlyList<ChoiceCountry> ChoiceCountries =
+    [
+        new("PT", "Portugal", "🇵🇹"),
+        new("BR", "Brasil", "🇧🇷"),
+        new("AR", "Argentina", "🇦🇷"),
+        new("ES", "Espanha", "🇪🇸"),
+        new("FR", "França", "🇫🇷"),
+        new("DE", "Alemanha", "🇩🇪"),
+        new("GB", "Inglaterra", "🏴"),
+        new("IT", "Itália", "🇮🇹"),
+        new("NL", "Holanda", "🇳🇱"),
+        new("US", "Estados Unidos", "🇺🇸")
+    ];
+
+    private static readonly IReadOnlyDictionary<string, PublicCountryProfile> PublicCountryProfiles =
+        new Dictionary<string, PublicCountryProfile>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["PT"] = new(
+                "PT",
+                "Portugal",
+                "A tua paixão.",
+                "O teu país.",
+                "A tua taça.",
+                "A comunidade global de previsões para fãs de futebol que querem competir sem apostas. Escolhe uma seleção, desafia amigos e ajuda",
+                "a subir no ranking mundial.",
+                "Prevê vencedor, golos, prolongamento e penáltis. Cada palpite soma pontos para Portugal e fica auditável.",
+                "Desafia os teus amigos para duelos diretos e vê quem sabe mais de futebol. A vitória é melhor quando é juntos.",
+                "Mostra a tua paixão. Ajuda a tua seleção a vencer.",
+                "Registar",
+                "Junta-te à comunidade"),
+            ["BR"] = new(
+                "BR",
+                "Brasil",
+                "A sua paixão.",
+                "O mundo.",
+                "A sua taça.",
+                "Entre em uma comunidade global. Compita com fãs de todos os países e represente o",
+                "no caminho até o topo mundial.",
+                "Preveja vencedor, gols, prorrogação e pênaltis. Cada palpite soma pontos para o Brasil e fica auditável.",
+                "Desafie amigos, crie grupos e compartilhe seu cartão Humano vs IA.",
+                "Mostre sua paixão. Ajude sua seleção a vencer.",
+                "Registrar",
+                "Junte-se à comunidade"),
+            ["MX"] = new(
+                "MX",
+                "México",
+                "Tu pasión.",
+                "El mundo.",
+                "Tu copa.",
+                "Únete a una comunidad global. Compite con fans de todos los países y representa a",
+                "en el camino hacia la cima mundial.",
+                "Predice ganador, goles, prórroga y penaltis. Cada pronóstico suma puntos para México y queda auditable.",
+                "Desafía amigos, crea grupos y comparte tu tarjeta Humano vs IA.",
+                "Muestra tu pasión. Ayuda a tu selección a ganar.",
+                "Registrarse",
+                "Únete a la comunidad"),
+            ["US"] = new(
+                "US",
+                "Estados Unidos",
+                "Your passion.",
+                "The world.",
+                "Your cup.",
+                "Join a global fan community. Compete with supporters from every country and represent",
+                "on the road to the top of the world.",
+                "Predict winner, goals, extra time and penalties. Every pick scores for the USA and stays auditable.",
+                "Challenge friends, create groups and share your Human vs AI card.",
+                "Show your passion. Help your team win.",
+                "Register",
+                "Join the community"),
+            ["CA"] = new(
+                "CA",
+                "Canadá",
+                "Your passion.",
+                "The world.",
+                "Your cup.",
+                "Join a global fan community. Compete with supporters from every country and represent",
+                "on the road to the top of the world.",
+                "Predict winner, goals, extra time and penalties. Every pick scores for Canada and stays auditable.",
+                "Challenge friends, create groups and share your Human vs AI card.",
+                "Show your passion. Help your team win.",
+                "Register",
+                "Join the community"),
+            ["AR"] = new(
+                "AR",
+                "Argentina",
+                "Tu pasión.",
+                "El mundo.",
+                "Tu copa.",
+                "Únete a una comunidad global. Compite con fans de todos los países y representa a",
+                "en el camino hacia la cima mundial.",
+                "Predice ganador, goles, prórroga y penaltis. Cada pronóstico suma puntos para Argentina y queda auditable.",
+                "Desafía amigos, crea grupos y comparte tu tarjeta Humano vs IA.",
+                "Muestra tu pasión. Ayuda a tu selección a ganar.",
+                "Registrarse",
+                "Únete a la comunidad"),
+            ["FR"] = new(
+                "FR",
+                "França",
+                "Ta passion.",
+                "Le monde.",
+                "Ta coupe.",
+                "Rejoins une communauté mondiale. Défie les fans de tous les pays et représente la",
+                "sur la route du sommet mondial.",
+                "Prédis vainqueur, buts, prolongation et tirs au but. Chaque choix marque pour la France et reste auditable.",
+                "Défie tes amis, crée des groupes et partage ta carte Humain vs IA.",
+                "Montre ta passion. Aide ta sélection à gagner.",
+                "Créer un compte",
+                "Rejoins la communauté")
+        };
+
+    private static readonly IReadOnlyList<PublicCountryRow> PublicCountryRows =
+    [
+        new(1, "BR", "Brasil", 70480),
+        new(2, "ES", "Espanha", 65210),
+        new(3, "PT", "Portugal", 64320),
+        new(4, "AR", "Argentina", 52810),
+        new(5, "FR", "França", 41980),
+        new(6, "DE", "Alemanha", 39750),
+        new(7, "GB", "Inglaterra", 35420),
+        new(8, "IT", "Itália", 31880)
+    ];
+
+    private static readonly IReadOnlyList<PublicPersonRow> PublicFanRows =
+    [
+        new(1, "Miguel87", 12450, 1),
+        new(2, "BrunaFut", 11230, 2),
+        new(3, "Fanatico_10", 10980, 3),
+        new(4, "PedroSilva", 9870, 5),
+        new(5, "LeoMartins", 9210, 1),
+        new(6, "SofiaCR7", 8760, 4),
+        new(7, "Guerreiro22", 8540, 3),
+        new(8, "RuiCosta10", 7980, 5)
+    ];
+
+    private static readonly IReadOnlyList<PublicPersonRow> PublicFriendRankingRows =
+    [
+        new(2, "Daniel", 21450, 3),
+        new(3, "Rodrigo", 20300, 2),
+        new(4, "Filipe", 18760, 4),
+        new(5, "João", 17980, 1)
+    ];
+
+    private static readonly IReadOnlyList<LiveEvent> LiveEvents =
+    [
+        new(12, "Portugal cria a primeira ocasião clara."),
+        new(27, "Golo de Portugal confirmado pelo sistema."),
+        new(45, "A IA ajusta a probabilidade de vitória."),
+        new(63, "Espanha reduz a diferença no marcador.")
+    ];
+
+    private static readonly IReadOnlyList<FriendRow> FriendRows =
+    [
+        new(1, "Andre_28", "7-2-1", 64320),
+        new(2, "Tiago", "6-3-1", 61500),
+        new(3, "Maria_FC", "5-4-1", 58920),
+        new(4, "Rui_1989", "5-3-2", 53380),
+        new(5, "Joao_CR7", "4-4-2", 42300)
+    ];
+
+    private static readonly IReadOnlyList<string> Challenges =
+    [
+        "Desafio de golos: acerta o total do próximo jogo.",
+        "Desafio Portugal: mantém Portugal acima do Brasil.",
+        "Desafio ao vivo: confirma a previsão antes dos 30 minutos."
+    ];
+
+    private static readonly IReadOnlyList<ProfileStat> ProfileStats =
+    [
+        new("Precisão", "62%"),
+        new("Pontos IA", "#1.250"),
+        new("Rank nacional", "#3"),
+        new("Dias ativos", "7")
+    ];
+
+    private FanCupDashboard? _dashboard;
+    private Match? _selectedMatch;
+    private UserPredictionDraft _draft = new(Guid.Empty, PredictionWinner.TeamA, 2, false, false);
+    private string _formStatus = "Previsão ainda não submetida.";
+    private string _authStatus = string.Empty;
+    private string _loginEmail = string.Empty;
+    private string _loginPassword = string.Empty;
+    private string _registerDisplayName = string.Empty;
+    private string _registerEmail = string.Empty;
+    private string _registerPassword = string.Empty;
+    private string _registerPasswordConfirmation = string.Empty;
+    private bool _acceptedTerms;
+    private bool _isAuthenticated;
+    private bool _showAiRanking;
+    private AppScreen _activeScreen = AppScreen.Inicio;
+    private PublicPanel _publicPanel = PublicPanel.Landing;
+    private string _publicCountryCode = "PT";
+    private bool _visitorCountryResolved;
+    private bool IsWebBrowser => FormFactor.GetFormFactor().Equals("Web", StringComparison.OrdinalIgnoreCase);
+    private string PublicShellClass => _publicPanel switch
+    {
+        PublicPanel.HowItWorks => "public-shell source-how-shell",
+        PublicPanel.PublicRankings => "public-shell source-rankings-shell",
+        _ => "public-shell"
+    };
+    private bool ShowPublicFooter =>
+        _publicPanel is PublicPanel.Landing or PublicPanel.HowItWorks or PublicPanel.PublicRankings or PublicPanel.About;
+    private Match FeaturedMatch => _dashboard?.Matches.FirstOrDefault(m => m.TeamA.Code == "BRA" || m.TeamB.Code == "POR") ?? _selectedMatch!;
+    private Match LiveMatch => _dashboard?.Matches.FirstOrDefault(m => m.IsLive) ?? _selectedMatch!;
+    private PublicCountryProfile PublicCountry =>
+        PublicCountryProfiles.TryGetValue(_publicCountryCode, out var profile)
+            ? profile
+            : PublicCountryProfiles["PT"];
+    private string CountryFromPrefix => PublicCountry.Code switch
+    {
+        "BR" or "MX" or "CA" => "Do",
+        "US" => "Dos",
+        "AR" or "FR" => "Da",
+        _ => "De"
+    };
+    private string PublicCountrySubject =>
+        string.Equals(PublicCountry.Code, "PT", StringComparison.OrdinalIgnoreCase)
+            ? "o teu país"
+            : PublicCountry.CountryName;
+
+    private IReadOnlyList<PublicCountryRow> PublicRankingRows =>
+        PublicCountryRows
+            .OrderBy(row => string.Equals(row.CountryCode, PublicCountry.Code, StringComparison.OrdinalIgnoreCase) ? 0 : 1)
+            .ThenBy(row => row.Position)
+            .Select((row, index) => row with { Position = index + 1 })
+            .ToArray();
+
+    private IReadOnlyList<PublicCountryRow> GlobalRankingRows =>
+        PublicCountryRows
+            .OrderBy(row => row.Position)
+            .ToArray();
+
+    private static string GetPublicFlagAsset(string countryCode)
+    {
+        var fileName = countryCode.ToUpperInvariant() switch
+        {
+            "PT" => "flag-portugal.png",
+            "BR" => "flag-brazil.png",
+            "ES" => "flag-spain.png",
+            "GB" => "flag-england.png",
+            "AR" => "flag-argentina.png",
+            "FR" => "flag-france.png",
+            "DE" => "flag-germany.png",
+            "IT" => "flag-italy.png",
+            "NL" => "flag-netherlands.png",
+            "US" => "flag-usa.png",
+            "MX" => "flag-usa.png",
+            "CA" => "flag-usa.png",
+            _ => "flag-portugal.png"
+        };
+
+        return $"_content/FanCup26.Shared/assets/professional/{fileName}";
+    }
+
+    private static string PublicRankRowClass(int position) => position == 1 ? "rank-row active" : "rank-row";
+
+    private static string FormatPublicPoints(int points) =>
+        points.ToString("N0", System.Globalization.CultureInfo.InvariantCulture).Replace(",", ".");
+
+    private static string GetHowStepAsset(int stepNumber)
+    {
+        var fileName = stepNumber switch
+        {
+            1 => "how-country.svg",
+            2 => "how-predictions.svg",
+            3 => "how-points.svg",
+            4 => "how-rankings.svg",
+            5 => "how-friends.svg",
+            _ => "how-country.svg"
+        };
+
+        return $"_content/FanCup26.Shared/assets/professional/{fileName}";
+    }
+
+    private static string GetAvatarAsset(int position)
+    {
+        var fileName = position switch
+        {
+            1 => "avatar-fan-1.png",
+            2 => "avatar-fan-2.png",
+            3 => "avatar-fan-3.png",
+            4 => "avatar-fan-4.png",
+            5 => "avatar-fan-5.png",
+            _ => "avatar-fan-1.png"
+        };
+
+        return $"_content/FanCup26.Shared/assets/professional/{fileName}";
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await ReloadDashboardAsync();
+        if (_dashboard is not null)
+        {
+            SelectMatch(_dashboard.Matches.First());
+            ApplyInitialRoute();
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || _visitorCountryResolved)
+        {
+            return;
+        }
+
+        _visitorCountryResolved = true;
+        var countryCode = await ResolveVisitorCountryAsync();
+        if (string.IsNullOrWhiteSpace(countryCode) ||
+            string.Equals(countryCode, _publicCountryCode, StringComparison.OrdinalIgnoreCase) ||
+            !PublicCountryProfiles.ContainsKey(countryCode))
+        {
+            return;
+        }
+
+        _publicCountryCode = countryCode.ToUpperInvariant();
+        await FanCupData.SetRepresentedCountryAsync(_publicCountryCode);
+        await ReloadDashboardAsync();
+        StateHasChanged();
+    }
+
+    private async Task<string?> ResolveVisitorCountryAsync()
+    {
+        var queryCountry = ResolveCountryFromUrl();
+        if (!string.IsNullOrWhiteSpace(queryCountry))
+        {
+            return queryCountry;
+        }
+
+        try
+        {
+            return await JSRuntime.InvokeAsync<string?>("fanCup26.getVisitorCountryCode");
+        }
+        catch (JSException)
+        {
+            return null;
+        }
+        catch (InvalidOperationException)
+        {
+            return null;
+        }
+    }
+
+    private string? ResolveCountryFromUrl()
+    {
+        var query = Navigation.ToAbsoluteUri(Navigation.Uri).Query;
+        if (string.IsNullOrWhiteSpace(query))
+        {
+            return null;
+        }
+
+        foreach (var part in query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var pieces = part.Split('=', 2);
+            if (pieces.Length == 2 &&
+                string.Equals(Uri.UnescapeDataString(pieces[0]), "country", StringComparison.OrdinalIgnoreCase))
+            {
+                return Uri.UnescapeDataString(pieces[1]).ToUpperInvariant();
+            }
+        }
+
+        return null;
+    }
+
+    private async Task ReloadDashboardAsync()
+    {
+        _dashboard = await FanCupData.GetDashboardAsync();
+    }
+
+    private void SetScreen(AppScreen screen)
+    {
+        _activeScreen = screen;
+    }
+
+    private string ScreenClass(AppScreen screen) =>
+        _activeScreen == screen ? "is-active" : string.Empty;
+
+    private string PublicButtonClass(PublicPanel panel) =>
+        _publicPanel == panel ? "is-active" : string.Empty;
+
+    private void EnterApp()
+    {
+        _authStatus = "Entra ou cria conta para aceder à competição.";
+        _publicPanel = PublicPanel.Login;
+    }
+
+    private async Task HandleLoginAsync()
+    {
+        var result = await AccountService.LoginAsync(new FanCupLoginRequest(_loginEmail, _loginPassword));
+        _authStatus = result.Message;
+
+        if (!result.Succeeded || result.Session is null)
+        {
+            return;
+        }
+
+        _publicCountryCode = result.Session.CountryCode;
+        await OpenAuthenticatedAppAsync();
+    }
+
+    private void BeginRegistrationAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_registerDisplayName) ||
+            string.IsNullOrWhiteSpace(_registerEmail) ||
+            string.IsNullOrWhiteSpace(_registerPassword) ||
+            string.IsNullOrWhiteSpace(_registerPasswordConfirmation))
+        {
+            _authStatus = "Preenche todos os campos para criar conta.";
+            return;
+        }
+
+        if (!string.Equals(_registerPassword, _registerPasswordConfirmation, StringComparison.Ordinal))
+        {
+            _authStatus = "As palavras-passe não coincidem.";
+            return;
+        }
+
+        if (!_acceptedTerms)
+        {
+            _authStatus = "Tens de aceitar os termos para criar conta.";
+            return;
+        }
+
+        _authStatus = string.Empty;
+        _publicPanel = PublicPanel.ChooseCountry;
+    }
+
+    private async Task CompleteRegistrationAsync()
+    {
+        var result = await AccountService.RegisterAsync(new FanCupRegisterRequest(
+            _registerDisplayName,
+            _registerEmail,
+            _registerPassword,
+            _registerPasswordConfirmation,
+            _publicCountryCode,
+            _acceptedTerms));
+
+        _authStatus = result.Message;
+        if (!result.Succeeded || result.Session is null)
+        {
+            _publicPanel = PublicPanel.Register;
+            return;
+        }
+
+        await FanCupData.SetRepresentedCountryAsync(_publicCountryCode);
+        await OpenAuthenticatedAppAsync();
+    }
+
+    private async Task OpenAuthenticatedAppAsync()
+    {
+        _isAuthenticated = true;
+        _activeScreen = AppScreen.Inicio;
+        _authStatus = string.Empty;
+        _loginPassword = string.Empty;
+        _registerPassword = string.Empty;
+        _registerPasswordConfirmation = string.Empty;
+        await ReloadDashboardAsync();
+
+        if (_dashboard is not null)
+        {
+            SelectMatch(_dashboard.Matches.First());
+        }
+    }
+
+    private void ApplyInitialRoute()
+    {
+        var fragment = Navigation.ToAbsoluteUri(Navigation.Uri).Fragment.TrimStart('#').ToLowerInvariant();
+        switch (fragment)
+        {
+            case "como-funciona":
+                _publicPanel = PublicPanel.HowItWorks;
+                break;
+            case "rankings-publicos":
+                _publicPanel = PublicPanel.PublicRankings;
+                break;
+            case "sobre":
+                _publicPanel = PublicPanel.About;
+                break;
+            case "login":
+                _publicPanel = PublicPanel.Login;
+                break;
+            case "registar":
+                _publicPanel = PublicPanel.Register;
+                break;
+            case "recuperar-password":
+                _publicPanel = PublicPanel.RecoverPassword;
+                break;
+            case "escolher-pais":
+                _publicPanel = PublicPanel.ChooseCountry;
+                break;
+            case "dashboard":
+            case "app":
+                EnterApp();
+                break;
+            case "jogos":
+                EnterApp();
+                break;
+            case "ao-vivo":
+                EnterApp();
+                break;
+            case "rankings":
+                EnterApp();
+                break;
+            case "amigos":
+                EnterApp();
+                break;
+            case "cartao":
+                EnterApp();
+                break;
+            case "perfil":
+                EnterApp();
+                break;
+        }
+    }
+
+    private void SelectMatchForPrediction(Match match)
+    {
+        SelectMatch(match);
+        _activeScreen = AppScreen.Jogos;
+    }
+
+    private void SetMatchWinner(Match match, PredictionWinner winner)
+    {
+        SelectMatch(match);
+        SetWinner(winner);
+    }
+
+    private void SelectMatch(Match match)
+    {
+        _selectedMatch = match;
+        if (_dashboard?.UserPredictions.TryGetValue(match.Id, out var prediction) == true)
+        {
+            _draft = new UserPredictionDraft(match.Id, prediction.Winner, prediction.Goals, prediction.ExtraTime, prediction.Penalties);
+            _formStatus = $"Previsão guardada em {prediction.SubmittedAt.LocalDateTime:dd/MM HH:mm}.";
+            return;
+        }
+
+        _draft = new UserPredictionDraft(match.Id, match.AiProjection.Pick, (int)Math.Round(match.HumanExpectedGoals), false, false);
+        _formStatus = "Escolhe o teu palpite e confirma.";
+    }
+
+    private async Task SavePredictionAsync()
+    {
+        if (_selectedMatch is null)
+        {
+            return;
+        }
+
+        var selectedMatchId = _selectedMatch.Id;
+        await FanCupData.SavePredictionAsync(_draft);
+        await ReloadDashboardAsync();
+        SelectMatch(_dashboard!.Matches.First(m => m.Id == selectedMatchId));
+
+        var points = PredictionScoring.EstimatePoints(
+            _dashboard.UserPredictions[selectedMatchId],
+            _selectedMatch!.AiProjection);
+
+        _formStatus = $"Previsão confirmada. Projeção atual: {points} pts.";
+    }
+
+    private async Task ChangeCountryAsync(ChangeEventArgs args)
+    {
+        await FanCupData.SetRepresentedCountryAsync(args.Value?.ToString() ?? "PT");
+        await ReloadDashboardAsync();
+    }
+
+    private void SetWinner(PredictionWinner winner)
+    {
+        _draft = _draft with { Winner = winner };
+    }
+
+    private void ChangeGoals(int delta)
+    {
+        _draft = _draft with { Goals = Math.Clamp(_draft.Goals + delta, 0, 12) };
+    }
+
+    private void ToggleExtraTime(ChangeEventArgs args)
+    {
+        _draft = _draft with { ExtraTime = args.Value is bool value && value };
+    }
+
+    private void TogglePenalties(ChangeEventArgs args)
+    {
+        _draft = _draft with { Penalties = args.Value is bool value && value };
+    }
+
+    private string WinnerButtonClass(PredictionWinner winner) =>
+        _draft.Winner == winner ? "is-active" : string.Empty;
+
+    private string WinnerLabel(PredictionWinner winner)
+    {
+        if (_selectedMatch is null)
+        {
+            return "-";
+        }
+
+        return winner switch
+        {
+            PredictionWinner.TeamA => _selectedMatch.TeamA.Name,
+            PredictionWinner.TeamB => _selectedMatch.TeamB.Name,
+            _ => "Empate"
+        };
+    }
+
+    private IReadOnlyList<RankingEntry> CurrentRanking() =>
+        _showAiRanking ? _dashboard!.AiRanking : _dashboard!.HumanRanking;
+
+    private enum AppScreen
+    {
+        Inicio,
+        Jogos,
+        AoVivo,
+        Rankings,
+        Amigos,
+        Cartao,
+        Perfil
+    }
+
+    private enum PublicPanel
+    {
+        Landing,
+        HowItWorks,
+        PublicRankings,
+        About,
+        Login,
+        Register,
+        RecoverPassword,
+        ChooseCountry
+    }
+
+    private sealed record AppNavItem(AppScreen Screen, string Code, string Label);
+    private sealed record HowStep(int Number, string Title, string Text, string Icon);
+    private sealed record ChoiceCountry(string Code, string Name, string Flag);
+    private sealed record PublicCountryProfile(
+        string Code,
+        string CountryName,
+        string HeroLine1,
+        string HeroLine2,
+        string HeroLine3,
+        string HeroCopyStart,
+        string HeroCopyEnd,
+        string HowItWorksCopy,
+        string CommunityCopy,
+        string RibbonCopy,
+        string RegisterLabel,
+        string JoinLabel);
+
+    private sealed record PublicCountryRow(int Position, string CountryCode, string CountryName, int Points);
+    private sealed record PublicPersonRow(int Position, string Name, int Points, int AvatarPosition);
+    private sealed record LiveEvent(int Minute, string Text);
+    private sealed record FriendRow(int Position, string Name, string Record, int Points);
+    private sealed record ProfileStat(string Label, string Value);
+}

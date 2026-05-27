@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="base" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#9dff00" stop-opacity=".32"/>
+      <stop offset=".72" stop-color="#9dff00" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#9dff00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="128" cy="214" rx="86" ry="20" fill="url(#base)"/>
+  <g filter="url(#glow)" stroke="#9dff00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M78 177a64 64 0 1 1 50-104"/>
+    <path d="M52 126h76M64 92h64M64 160h64"/>
+    <path d="M99 66c-22 35-22 86 0 121M156 57v130"/>
+    <path d="M156 72c27-14 45 18 72 4v70c-27 14-45-18-72-4z" fill="rgba(157,255,0,.16)"/>
+    <circle cx="202" cy="111" r="15"/>
+    <path d="M202 96v30M187 111h30"/>
+  </g>
+</svg>

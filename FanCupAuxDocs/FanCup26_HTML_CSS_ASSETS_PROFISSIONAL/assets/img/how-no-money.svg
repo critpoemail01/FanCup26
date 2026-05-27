@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#glow)" stroke="#9dff00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 28 58 55v54c0 48 31 90 70 111 39-21 70-63 70-111V55z" fill="rgba(157,255,0,.08)"/>
+    <path d="M89 169 169 89"/>
+    <path d="M143 81c-6-5-16-7-25-4-12 4-20 14-17 25 3 10 13 14 28 17 16 4 25 10 27 21 3 14-7 27-23 31-12 3-25 0-34-8"/>
+    <path d="M128 67v123"/>
+  </g>
+</svg>

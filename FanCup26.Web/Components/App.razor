@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <ResourcePreloader />
+    <link rel="stylesheet" href="_content/FanCup26.Shared/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="_content/FanCup26.Shared/app.css?v=20260526-friends-card-layout-2" />
+    <link rel="stylesheet" href="_content/FanCup26.Shared/landing-overrides.css?v=20260526-action-buttons-polish" />
+    <link rel="stylesheet" href="_content/FanCup26.Shared/professional-overrides.css?v=20260527-home-polish2" />
+    <link rel="stylesheet" href="FanCup26.Web.styles.css" />
+    <ImportMap />
+    <link rel="icon" type="image/png" href="_content/FanCup26.Shared/favicon.png?v=20260525" />
+    <HeadOutlet @rendermode="InteractiveServer" />
+</head>
+
+<body>
+    <Routes @rendermode="InteractiveServer" />
+    <ReconnectModal />
+    <script src="_content/FanCup26.Shared/fancup26.js?v=20260525-country-tz"></script>
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+
+</html>
